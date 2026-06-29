@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>سلمى ويوسف · تعلّم الإنجليزية</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ TOKENS ═══ */
+:root{
+  --salma:#FF3D9A;--salma-g:rgba(255,61,154,.3);
+  --youssef:#3B7BFF;--youssef-g:rgba(59,123,255,.3);
+  --gold:#FFB800;--teal:#00D4AA;--purple:#7C4DFF;
+  --bg:#080B1A;--card:rgba(255,255,255,.04);
+  --border:rgba(255,255,255,.10);--border2:rgba(255,255,255,.18);
+  --t1:#fff;--t2:rgba(255,255,255,.75);--t3:rgba(255,255,255,.42);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  /* Theme backgrounds per topic */
+  --theme-bg1:#080B1A;--theme-bg2:#0D1228;
+  --theme-accent1:rgba(124,77,255,.12);--theme-accent2:rgba(255,61,154,.1);
+}
+/* Light mode */
+body.light{
+  --bg:#F0F4FF;--card:rgba(255,255,255,.7);
+  --border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.15);
+  --t1:#1A1040;--t2:rgba(26,16,64,.75);--t3:rgba(26,16,64,.42);
+  --theme-bg1:#E8EDFF;--theme-bg2:#DDE5FF;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Baloo Bhaijaan 2',sans-serif;background:var(--bg);color:var(--t1);transition:background .4s;}
+
+/* ═══ BACKGROUND ═══ */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;
+  transition:all .8s var(--ease);}
+.bg-layer::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 90% 60% at 15% 10%,var(--theme-accent1) 0%,transparent 60%),
+             radial-gradient(ellipse 70% 55% at 85% 85%,var(--theme-accent2) 0%,transparent 60%),
+             linear-gradient(175deg,var(--theme-bg1) 0%,var(--theme-bg2) 100%);
+  transition:all .8s;}
+#bgCanvas{position:fixed;inset:0;z-index:1;pointer-events:none;}
+
+/* ═══ APP SHELL ═══ */
+.app{position:relative;z-index:10;width:100%;max-width:480px;height:100dvh;
+  margin:0 auto;display:none;flex-direction:column;overflow:hidden;}
+.app.unlocked{display:flex;}
+
+/* ═══ HEADER ═══ */
+.header{flex-shrink:0;padding:12px 16px 6px;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;}
+.hdr-left{display:flex;align-items:center;gap:8px;}
+.logo{width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--salma),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  box-shadow:0 4px 14px var(--salma-g);}
+.brand{display:flex;flex-direction:column;line-height:1.1;}
+.brand-title{font-size:14px;font-weight:900;
+  background:linear-gradient(120deg,var(--salma),var(--gold),var(--youssef));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand-sub{font-size:10px;color:var(--t3);font-weight:600;}
+.hdr-right{display:flex;align-items:center;gap:6px;}
+.xp-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;
+  background:var(--card);border:1px solid var(--border);border-radius:20px;}
+.xp-icon{font-size:13px;}
+.xp-val{font-size:12px;font-weight:800;color:var(--gold);direction:ltr;unicode-bidi:isolate;}
+.theme-btn{width:32px;height:32px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card);cursor:pointer;font-size:15px;display:flex;
+  align-items:center;justify-content:center;transition:all .2s;}
+.theme-btn:hover{border-color:var(--border2);transform:scale(1.08);}
+
+/* ═══ SCREENS NAV ═══ */
+.screens{display:flex;gap:4px;padding:0 16px 6px;flex-shrink:0;}
+.scr-btn{flex:1;padding:6px 4px;border-radius:12px;border:1.5px solid var(--border);
+  background:var(--card);cursor:pointer;font-family:inherit;font-size:10px;
+  font-weight:800;color:var(--t3);transition:all .2s;display:flex;
+  flex-direction:column;align-items:center;gap:2px;}
+.scr-btn .si{font-size:14px;}
+.scr-btn.active{background:linear-gradient(135deg,var(--purple),#5C35CC);
+  color:#fff;border-color:rgba(124,77,255,.4);
+  box-shadow:0 4px 14px rgba(124,77,255,.3);}
+.scr-btn:not(.active):hover{border-color:var(--border2);color:var(--t2);}
+
+/* ═══ TOPIC TABS ═══ */
+.topics-wrap{flex-shrink:0;padding:0 12px 6px;}
+.topics-row{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;
+  scroll-snap-type:x mandatory;padding-bottom:2px;}
+.topics-row::-webkit-scrollbar{display:none;}
+.t-btn{flex-shrink:0;scroll-snap-align:start;padding:5px 12px;border-radius:18px;
+  font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;
+  border:1.5px solid var(--border);background:var(--card);color:var(--t2);
+  transition:all .22s;display:flex;align-items:center;gap:4px;white-space:nowrap;}
+.t-btn.on{background:linear-gradient(135deg,var(--gold),#FF8C00);color:#1A0800;
+  border-color:rgba(255,200,0,.4);box-shadow:0 4px 14px rgba(255,184,0,.3);
+  transform:translateY(-1px);}
+.t-btn:not(.on):hover{border-color:var(--border2);transform:translateY(-1px);}
+
+/* ═══ MAIN CARD ═══ */
+.card{flex:1;min-height:0;margin:0 10px;border-radius:28px;
+  background:linear-gradient(160deg,rgba(20,12,50,.92) 0%,rgba(8,11,26,.96) 100%);
+  border:1px solid var(--border);
+  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04) inset,
+             0 1px 0 rgba(255,255,255,.07) inset;
+  backdrop-filter:blur(24px);display:flex;flex-direction:column;
+  overflow:hidden;position:relative;animation:cardIn .5s var(--spring) both;}
+body.light .card{background:linear-gradient(160deg,rgba(255,255,255,.9) 0%,rgba(240,244,255,.95) 100%);}
+@keyframes cardIn{from{transform:scale(.9) translateY(18px);opacity:0;}to{transform:scale(1);opacity:1;}}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);pointer-events:none;}
+
+/* ═══ SCREEN PANELS ═══ */
+.panel{display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden;}
+.panel.show{display:flex;}
+
+/* ════════════════════════════════
+   PANEL 1 — DIALOGUE
+════════════════════════════════ */
+.stage{flex-shrink:0;display:flex;align-items:flex-end;justify-content:space-around;
+  padding:14px 18px 0;gap:8px;position:relative;}
+.stage::after{content:'';position:absolute;bottom:0;left:5%;right:5%;height:35px;
+  background:radial-gradient(ellipse at center,rgba(124,77,255,.1) 0%,transparent 70%);}
+
+.char{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;
+  max-width:148px;transition:all .45s var(--spring);cursor:pointer;position:relative;}
+.char.active{transform:scale(1.09) translateY(-8px);z-index:5;}
+.char.idle{transform:scale(.82) translateY(4px);opacity:.38;filter:grayscale(.5);}
+
+/* Character body SVG */
+.char-body{width:clamp(72px,15vw,100px);height:clamp(90px,18vw,125px);
+  position:relative;flex-shrink:0;}
+
+/* Salma SVG */
+.salma-svg,.youssef-svg{width:100%;height:100%;}
+
+/* Animations on active */
+.char.active .char-body{animation:charBounce .5s ease-in-out infinite alternate;}
+@keyframes charBounce{from{transform:translateY(0);}to{transform:translateY(-5px);}}
+
+/* Glow ring */
+.char-glow{position:absolute;inset:-8px;border-radius:50%;opacity:0;
+  transition:opacity .3s;filter:blur(12px);}
+.char.active .char-glow{opacity:1;animation:glowPulse 1.5s ease-in-out infinite alternate;}
+@keyframes glowPulse{from{opacity:.5;transform:scale(.9);}to{opacity:1;transform:scale(1.1);}}
+#cS .char-glow{background:var(--salma-g);}
+#cY .char-glow{background:var(--youssef-g);}
+
+/* Waves */
+.waves{display:flex;gap:2.5px;height:16px;align-items:center;opacity:0;transition:opacity .3s;}
+.char.active .waves{opacity:1;}
+.wv{width:3px;border-radius:2px;animation:wvA .6s ease-in-out infinite;}
+#cS .wv{background:var(--salma);}
+#cY .wv{background:var(--youssef);}
+.wv:nth-child(1){height:5px;animation-delay:0s;}
+.wv:nth-child(2){height:13px;animation-delay:.1s;}
+.wv:nth-child(3){height:8px;animation-delay:.2s;}
+.wv:nth-child(4){height:15px;animation-delay:.1s;}
+.wv:nth-child(5){height:5px;animation-delay:0s;}
+@keyframes wvA{0%,100%{transform:scaleY(.3);}50%{transform:scaleY(1.3);}}
+
+.char-tag{padding:4px 13px;border-radius:14px;font-size:11px;font-weight:900;
+  color:#fff;border:1.5px solid rgba(255,255,255,.15);transition:all .3s;}
+.tag-s{background:linear-gradient(135deg,var(--salma),#C20060);}
+.tag-y{background:linear-gradient(135deg,var(--youssef),#1A3DB0);}
+.char.idle .char-tag{filter:grayscale(.5);}
+
+.vs{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);
+  z-index:10;width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#FF8C00);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:900;color:#1A0800;font-family:'Fredoka',sans-serif;
+  box-shadow:0 4px 14px rgba(255,184,0,.4),0 0 0 2px rgba(255,255,255,.1);
+  animation:vsPulse 2.5s ease-in-out infinite;}
+@keyframes vsPulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);}
+  50%{transform:translate(-50%,-50%) scale(1.12);}}
+
+/* Dialogue box */
+.dlg{margin:8px 12px 4px;padding:12px 16px 10px;border-radius:18px;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  position:relative;flex-shrink:1;}
+body.light .dlg{background:rgba(255,255,255,.6);}
+.spk-tab{position:absolute;top:-12px;right:14px;padding:2px 12px;
+  border-radius:9px;font-size:10.5px;font-weight:900;color:#fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.3);border:1.5px solid rgba(255,255,255,.15);}
+.en-txt{font-family:'Fredoka',sans-serif;font-size:clamp(15px,3.6vw,21px);
+  font-weight:600;color:var(--t1);text-align:center;line-height:1.4;
+  direction:ltr;margin:12px 0 8px;animation:slideUp .33s var(--ease) both;}
+.ar-txt{font-size:clamp(12px,2.8vw,16px);font-weight:700;color:var(--teal);
+  text-align:center;line-height:1.5;animation:slideUp .33s var(--ease) .07s both;}
+.tip-bar{margin-top:6px;padding:5px 10px;background:rgba(255,184,0,.08);
+  border:1px solid rgba(255,184,0,.18);border-radius:10px;font-size:10.5px;
+  color:rgba(255,200,60,.9);text-align:center;font-weight:700;line-height:1.4;
+  animation:slideUp .33s var(--ease) .13s both;}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* Progress */
+.prog-row{display:flex;align-items:center;gap:8px;padding:3px 14px 1px;flex-shrink:0;}
+.prog-bg{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:3px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  transition:width .5s var(--ease);box-shadow:0 0 8px rgba(0,212,170,.35);}
+.prog-lbl{font-size:10.5px;font-weight:800;color:var(--t3);white-space:nowrap;direction:ltr;unicode-bidi:isolate;}
+
+/* Controls */
+.ctrl{display:flex;gap:7px;padding:6px 12px 14px;flex-shrink:0;}
+.btn{height:clamp(44px,8vh,56px);border-radius:18px;font-size:clamp(12px,2.8vw,14px);
+  font-weight:900;cursor:pointer;border:none;transition:all .12s;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;}
+.btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:.15s;}
+.btn:hover::before{background:rgba(255,255,255,.08);}
+.btn:active{transform:translateY(3px) scale(.98) !important;}
+.btn-prev{flex:1;background:linear-gradient(160deg,#2D2070,#1A1248);
+  color:var(--t1);border:1.5px solid rgba(255,255,255,.1);
+  box-shadow:0 5px 0 #110B35,0 8px 18px rgba(0,0,0,.4);}
+.btn-prev:active{box-shadow:0 2px 0 #110B35 !important;}
+.btn-play{width:clamp(44px,8vh,56px);height:clamp(44px,8vh,56px);flex-shrink:0;
+  border-radius:14px;background:linear-gradient(135deg,var(--teal),#00A882);
+  color:#002D24;font-size:20px;box-shadow:0 5px 0 #005540,0 8px 18px rgba(0,212,170,.3);}
+.btn-play:active{box-shadow:0 2px 0 #005540 !important;}
+.btn-next{flex:1;background:linear-gradient(160deg,var(--salma),#C20060);
+  color:#fff;border:1.5px solid rgba(255,255,255,.12);
+  box-shadow:0 5px 0 #7A0038,0 8px 18px rgba(255,61,154,.35);}
+.btn-next:active{box-shadow:0 2px 0 #7A0038 !important;}
+
+/* ════════════════════════════════
+   PANEL 2 — FILL IN THE BLANK
+════════════════════════════════ */
+.game-header{padding:10px 16px 6px;flex-shrink:0;text-align:center;}
+.game-title{font-size:15px;font-weight:900;color:var(--gold);}
+.game-sub{font-size:11px;color:var(--t3);font-weight:600;margin-top:2px;}
+.fib-area{flex:1;padding:0 14px;display:flex;flex-direction:column;gap:10px;
+  overflow-y:auto;scrollbar-width:none;}
+.fib-area::-webkit-scrollbar{display:none;}
+.fib-sentence{background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:16px;padding:14px 16px;text-align:center;font-family:'Fredoka',sans-serif;
+  font-size:clamp(15px,3.5vw,20px);color:var(--t1);direction:ltr;line-height:1.8;}
+body.light .fib-sentence{background:rgba(255,255,255,.6);}
+.fib-blank{display:inline-block;min-width:80px;border-bottom:2px solid var(--gold);
+  padding:0 6px;color:var(--gold);font-weight:700;cursor:pointer;transition:all .2s;}
+.fib-blank.filled{border-bottom-color:var(--teal);color:var(--teal);}
+.fib-blank.wrong{border-bottom-color:#FF6B6B;color:#FF6B6B;animation:shake .3s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.fib-ar{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:13px;color:var(--t3);
+  direction:rtl;margin-top:5px;}
+.fib-choices{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:8px 14px 14px;}
+.choice-btn{padding:8px 16px;border-radius:14px;border:1.5px solid var(--border);
+  background:rgba(255,255,255,.06);color:var(--t1);font-family:'Fredoka',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+body.light .choice-btn{background:rgba(255,255,255,.6);}
+.choice-btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+.choice-btn.used{opacity:.3;pointer-events:none;}
+.choice-btn.correct{background:rgba(0,212,170,.15);border-color:var(--teal);color:var(--teal);}
+
+/* ════════════════════════════════
+   PANEL 3 — MATCH THE WORD
+════════════════════════════════ */
+.match-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  padding:8px 14px 14px;overflow-y:auto;scrollbar-width:none;}
+.match-grid::-webkit-scrollbar{display:none;}
+.match-col{display:flex;flex-direction:column;gap:7px;}
+.match-item{padding:10px 12px;border-radius:14px;border:1.5px solid var(--border);
+  background:rgba(255,255,255,.05);cursor:pointer;transition:all .22s;
+  text-align:center;font-weight:700;font-size:13px;color:var(--t2);
+  user-select:none;position:relative;}
+body.light .match-item{background:rgba(255,255,255,.6);}
+.match-item:hover{border-color:var(--border2);transform:scale(1.02);}
+.match-item.selected{border-color:var(--purple);color:var(--t1);
+  background:rgba(124,77,255,.15);box-shadow:0 0 0 3px rgba(124,77,255,.2);}
+.match-item.matched{border-color:var(--teal);color:var(--teal);
+  background:rgba(0,212,170,.12);pointer-events:none;animation:matchPop .4s var(--spring);}
+.match-item.wrong-flash{animation:wrongFlash .4s;}
+@keyframes matchPop{0%{transform:scale(.9);}60%{transform:scale(1.08);}100%{transform:scale(1);}}
+@keyframes wrongFlash{0%,100%{background:rgba(255,255,255,.05);}50%{background:rgba(255,107,107,.15);}}
+.match-item.en-item{font-family:'Fredoka',sans-serif;font-size:14px;}
+.match-score{display:flex;justify-content:space-between;align-items:center;
+  padding:4px 16px;flex-shrink:0;}
+.match-score-lbl{font-size:12px;color:var(--t3);font-weight:700;}
+.match-score-val{font-size:14px;font-weight:900;color:var(--teal);direction:ltr;unicode-bidi:isolate;}
+
+/* ════════════════════════════════
+   PANEL 4 — QUIZ
+════════════════════════════════ */
+.quiz-area{flex:1;padding:6px 14px 14px;display:flex;flex-direction:column;gap:10px;
+  overflow-y:auto;scrollbar-width:none;}
+.quiz-area::-webkit-scrollbar{display:none;}
+.quiz-q{background:rgba(255,255,255,.06);border:1px solid var(--border);
+  border-radius:16px;padding:16px;text-align:center;}
+body.light .quiz-q{background:rgba(255,255,255,.6);}
+.quiz-q-num{font-size:10px;color:var(--t3);font-weight:700;margin-bottom:6px;}
+.quiz-q-txt{font-family:'Fredoka',sans-serif;font-size:clamp(15px,3.5vw,20px);
+  color:var(--t1);direction:ltr;line-height:1.4;}
+.quiz-q-ar{font-size:13px;color:var(--teal);margin-top:6px;}
+.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qc-btn{padding:11px 10px;border-radius:14px;border:1.5px solid var(--border);
+  background:rgba(255,255,255,.05);color:var(--t1);font-family:'Fredoka',sans-serif;
+  font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;
+  direction:ltr;}
+body.light .qc-btn{background:rgba(255,255,255,.6);}
+.qc-btn:hover:not(.answered){border-color:var(--gold);transform:translateY(-2px);}
+.qc-btn.correct{background:rgba(0,212,170,.18);border-color:var(--teal);color:var(--teal);}
+.qc-btn.wrong{background:rgba(255,107,107,.15);border-color:#FF6B6B;color:#FF6B6B;}
+.qc-btn.answered{pointer-events:none;}
+.quiz-feedback{text-align:center;font-size:13px;font-weight:800;min-height:20px;
+  transition:all .3s;}
+.quiz-feedback.good{color:var(--teal);}
+.quiz-feedback.bad{color:#FF6B6B;}
+.quiz-next{margin-top:4px;}
+.quiz-result{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:12px;padding:20px;}
+.quiz-result-icon{font-size:60px;animation:tIn .7s var(--spring);}
+@keyframes tIn{from{transform:scale(0) rotate(-20deg);}to{transform:scale(1);}}
+.quiz-result-title{font-size:22px;font-weight:900;color:var(--gold);}
+.quiz-result-sub{font-size:14px;color:var(--t2);text-align:center;line-height:1.6;}
+.quiz-result-score{font-size:18px;font-weight:900;color:var(--teal);}
+
+/* ════════════════════════════════
+   PANEL 5 — STORY
+════════════════════════════════ */
+.story-area{flex:1;padding:8px 14px 10px;display:flex;flex-direction:column;gap:8px;
+  overflow-y:auto;scrollbar-width:none;}
+.story-area::-webkit-scrollbar{display:none;}
+.story-scene{border-radius:18px;padding:14px 16px;border:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:10px;
+  animation:sceneIn .4s var(--spring) both;}
+@keyframes sceneIn{from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:translateX(0);}}
+.story-scene.salma-scene{background:linear-gradient(135deg,rgba(255,61,154,.08),rgba(255,61,154,.03));
+  border-color:rgba(255,61,154,.2);}
+.story-scene.youssef-scene{background:linear-gradient(135deg,rgba(59,123,255,.08),rgba(59,123,255,.03));
+  border-color:rgba(59,123,255,.2);}
+.story-scene.narrator{background:rgba(255,184,0,.05);border-color:rgba(255,184,0,.15);
+  font-style:italic;}
+.scene-avatar{width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;}
+.scene-s{background:linear-gradient(135deg,var(--salma),#C20060);}
+.scene-y{background:linear-gradient(135deg,var(--youssef),#1A3DB0);}
+.scene-n{background:linear-gradient(135deg,var(--gold),#FF8C00);font-size:14px;}
+.scene-name{font-size:10px;font-weight:900;margin-bottom:3px;}
+.scene-s .scene-name,.story-scene.salma-scene .scene-name{color:var(--salma);}
+.scene-y .scene-name,.story-scene.youssef-scene .scene-name{color:var(--youssef);}
+.scene-en{font-family:'Fredoka',sans-serif;font-size:clamp(13px,3vw,16px);
+  color:var(--t1);direction:ltr;line-height:1.4;}
+.scene-ar{font-size:11.5px;color:var(--t3);margin-top:3px;line-height:1.4;}
+.story-nav{display:flex;gap:8px;padding:0 12px 12px;flex-shrink:0;}
+
+/* ════════════════════════════════
+   PANEL 6 — SONG
+════════════════════════════════ */
+.song-area{flex:1;padding:8px 14px 10px;display:flex;flex-direction:column;
+  gap:10px;overflow-y:auto;scrollbar-width:none;}
+.song-area::-webkit-scrollbar{display:none;}
+.song-header-img{text-align:center;font-size:56px;animation:songBounce 1.5s ease-in-out infinite alternate;}
+@keyframes songBounce{from{transform:scale(1) rotate(-3deg);}to{transform:scale(1.1) rotate(3deg);}}
+.song-title{text-align:center;font-size:17px;font-weight:900;color:var(--gold);}
+.song-subtitle{text-align:center;font-size:11px;color:var(--t3);font-weight:600;}
+.song-lines{display:flex;flex-direction:column;gap:7px;}
+.song-line{border-radius:14px;padding:10px 14px;border:1px solid var(--border);
+  background:rgba(255,255,255,.05);transition:all .3s;cursor:pointer;}
+body.light .song-line{background:rgba(255,255,255,.6);}
+.song-line.playing{background:rgba(124,77,255,.12);border-color:rgba(124,77,255,.3);
+  transform:scale(1.01);}
+.song-line-en{font-family:'Fredoka',sans-serif;font-size:clamp(13px,3vw,16px);
+  color:var(--t1);direction:ltr;}
+.song-line-ar{font-size:12px;color:var(--teal);margin-top:3px;}
+.song-ctrl{display:flex;justify-content:center;gap:8px;padding:4px 12px 12px;flex-shrink:0;}
+.song-play-btn{padding:10px 24px;border-radius:16px;font-size:14px;font-weight:900;
+  font-family:inherit;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--purple),#5C35CC);color:#fff;
+  box-shadow:0 5px 0 #3A1F99,0 8px 18px rgba(124,77,255,.35);transition:all .12s;}
+.song-play-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #3A1F99;}
+
+/* ════════════════════════════════
+   COMPLETION / DONE SCREEN
+════════════════════════════════ */
+.done-overlay{display:none;position:absolute;inset:0;border-radius:28px;
+  background:linear-gradient(160deg,rgba(10,4,30,.98),rgba(5,8,18,.99));
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;z-index:100;animation:fadeIn .4s var(--ease);text-align:center;padding:28px;}
+.done-overlay.show{display:flex;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.done-trophy{font-size:68px;animation:tIn .8s var(--spring);}
+.done-stars{display:flex;gap:5px;}
+.done-stars span{font-size:26px;animation:starIn .5s var(--spring) both;}
+.done-stars span:nth-child(1){animation-delay:.1s;}
+.done-stars span:nth-child(2){animation-delay:.2s;}
+.done-stars span:nth-child(3){animation-delay:.3s;}
+@keyframes starIn{from{transform:scale(0) translateY(15px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.done-title{font-size:22px;font-weight:900;color:var(--gold);}
+.done-sub{font-size:13px;color:var(--t2);line-height:1.6;}
+.done-xp{padding:7px 20px;background:rgba(255,184,0,.1);border:1.5px solid rgba(255,184,0,.25);
+  border-radius:18px;font-size:13px;font-weight:800;color:var(--gold);}
+.done-restart{padding:12px 32px;border-radius:16px;
+  background:linear-gradient(135deg,var(--gold),#FF8C00);color:#1A0800;
+  font-size:14px;font-weight:900;border:none;cursor:pointer;
+  box-shadow:0 5px 0 #A06000;font-family:inherit;transition:all .12s;}
+.done-restart:active{transform:translateY(3px);box-shadow:0 2px 0 #A06000;}
+
+/* ════════ BOTTOM BAR ════════ */
+.bottom-bar{flex-shrink:0;text-align:center;padding:3px 0 env(safe-area-inset-bottom,6px);}
+.bottom-bar span{font-size:10px;color:var(--t3);font-weight:600;}
+
+/* ════════ TOAST ════════ */
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-70px);
+  background:rgba(15,8,40,.96);border:1px solid var(--border2);border-radius:14px;
+  padding:9px 18px;font-size:12.5px;font-weight:700;color:var(--teal);
+  z-index:9999;transition:transform .38s var(--spring);white-space:nowrap;
+  backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(0,0,0,.5);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ════════ CONFETTI ════════ */
+.cf{position:fixed;opacity:0;pointer-events:none;z-index:9998;border-radius:2px;
+  animation:cfFall var(--d,2s) ease-in var(--dl,0s) forwards;}
+@keyframes cfFall{0%{opacity:1;transform:translateY(-10px) rotate(0);}
+  100%{opacity:0;transform:translateY(106vh) rotate(800deg);}}
+
+/* ════════════════════════════════
+   ACCESS GATE (بوابة الدخول بالكود)
+════════════════════════════════ */
+.gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;
+  justify-content:center;background:linear-gradient(160deg,#080B1A,#0D1228);
+  padding:20px;}
+.gate.hidden{display:none;}
+.gate-box{width:100%;max-width:380px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px 26px;
+  text-align:center;backdrop-filter:blur(20px);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  animation:cardIn .5s var(--spring) both;}
+.gate-logo{font-size:48px;margin-bottom:8px;}
+.gate-title{font-size:20px;font-weight:900;
+  background:linear-gradient(120deg,var(--salma),var(--gold),var(--youssef));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:4px;}
+.gate-sub{font-size:12.5px;color:var(--t3);margin-bottom:22px;font-weight:600;line-height:1.6;}
+.gate-input{width:100%;padding:14px 16px;border-radius:16px;
+  background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);
+  color:#fff;font-family:'Fredoka',sans-serif;font-size:18px;text-align:center;
+  letter-spacing:2px;direction:ltr;outline:none;transition:all .2s;margin-bottom:12px;}
+.gate-input:focus{border-color:var(--gold);background:rgba(255,184,0,.06);}
+.gate-btn{width:100%;padding:14px;border-radius:16px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),#FF8C00);color:#1A0800;
+  font-size:15px;font-weight:900;font-family:inherit;
+  box-shadow:0 5px 0 #A06000,0 8px 20px rgba(255,184,0,.3);transition:all .12s;}
+.gate-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #A06000;}
+.gate-btn:disabled{opacity:.6;cursor:wait;}
+.gate-error{margin-top:12px;font-size:12.5px;color:#FF6B6B;font-weight:700;
+  min-height:18px;}
+.gate-loading{margin-top:12px;font-size:12.5px;color:var(--teal);font-weight:700;
+  min-height:18px;}
+.gate-footer{margin-top:18px;font-size:10.5px;color:var(--t3);}
+
+@media(max-height:650px){
+  .brand-sub,.tip-bar{display:none;}
+  .char-body{width:62px !important;height:78px !important;}
+  .dlg{padding:9px 12px 8px;}
+  .en-txt{margin:8px 0 5px;}
+}
+@media(max-height:720px){
+  .tip-bar{font-size:9.5px;padding:3px 8px;}
+  .en-txt{font-size:clamp(14px,3.3vw,18px);}
+}
+
+/* ════════════════════════════════
+   LIVE BROADCAST BANNER (بث مباشر)
+════════════════════════════════ */
+.live-banner{margin:8px 12px 0;padding:12px 14px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,61,154,.18),rgba(124,77,255,.14));
+  border:1.5px solid rgba(255,61,154,.4);position:relative;overflow:hidden;
+  display:none;animation:liveBannerIn .4s var(--spring) both;flex-shrink:0;}
+.live-banner.show{display:block;}
+.live-banner::before{content:'';position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(135deg,var(--salma),var(--purple),var(--youssef));
+  opacity:.5;z-index:-1;filter:blur(8px);animation:liveGlow 2.2s ease-in-out infinite alternate;}
+@keyframes liveGlow{from{opacity:.25;}to{opacity:.55;}}
+@keyframes liveBannerIn{from{opacity:0;transform:translateY(-10px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+.live-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#FF3D3D;flex-shrink:0;
+  box-shadow:0 0 8px #FF3D3D;animation:liveDotPulse 1.1s ease-in-out infinite;}
+@keyframes liveDotPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+.live-label{font-size:10.5px;font-weight:900;color:#FF6B6B;letter-spacing:.5px;}
+.live-title{font-size:14px;font-weight:800;color:var(--t1);flex:1;line-height:1.35;}
+.live-platform-icon{font-size:16px;flex-shrink:0;}
+.live-join-btn{display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;padding:11px;border-radius:14px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#FF3D9A,#C20060);color:#fff;font-size:13px;
+  font-weight:900;font-family:inherit;box-shadow:0 5px 0 #7A0038,0 8px 18px rgba(255,61,154,.35);
+  transition:all .12s;}
+.live-join-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7A0038;}
+</style>
+</head>
+<body>
+<!-- ══ ACCESS GATE ══ -->
+<div class="gate" id="accessGate">
+  <div class="gate-box">
+    <div class="gate-logo">🔑</div>
+    <div class="gate-title">سلمى ويوسف</div>
+    <div class="gate-sub">أدخل كود الدخول الذي أعطاك إيّاه معلمك<br>Enter the access code from your teacher</div>
+    <input type="text" id="gateCodeInput" class="gate-input" placeholder="مثال: AHM123" maxlength="12" autocomplete="off">
+    <button class="gate-btn" id="gateBtn" onclick="checkGateCode()">دخول 🚀</button>
+    <div class="gate-error" id="gateError"></div>
+    <div class="gate-footer">إذا لم يكن لديك كود، تواصل مع معلمك 📚</div>
+  </div>
+</div>
+
+<div class="bg-layer" id="bgLayer"></div>
+<canvas id="bgCanvas"></canvas>
+<div class="toast" id="toast"></div>
+
+<div class="app">
+<!-- ── HEADER ── -->
+<header class="header">
+  <div class="hdr-left">
+    <div class="logo">✨</div>
+    <div class="brand">
+      <span class="brand-title">سلمى ويوسف</span>
+      <span class="brand-sub" id="brandSub">تعلّم الإنجليزية</span>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="xp-pill" id="xpPillBox" title="">
+      <span class="badge-icon" id="badgeIcon">🌱</span>
+      <span class="xp-icon">⚡</span><span class="xp-val" id="xpVal">0</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="تبديل الوضع">🌙</button>
+  </div>
+</header>
+
+<!-- ── LIVE BROADCAST BANNER ── -->
+<div class="live-banner" id="liveBanner">
+  <div class="live-row">
+    <span class="live-dot"></span>
+    <span class="live-label">بثّ مباشر الآن</span>
+    <span class="live-platform-icon" id="liveBannerIcon">🔴</span>
+  </div>
+  <div class="live-title" id="liveBannerTitle">عنوان البث</div>
+  <button class="live-join-btn" id="liveBannerBtn" onclick="joinLiveBroadcast()">
+    📲 اضغط هنا للانضمام إلى البث المباشر
+  </button>
+</div>
+
+
+<!-- ── SCREEN NAV ── -->
+<div class="screens">
+  <button class="scr-btn active" id="sb0" onclick="switchScreen(0)"><span class="si">💬</span>حوار</button>
+  <button class="scr-btn" id="sb1" onclick="switchScreen(1)"><span class="si">✏️</span>أكمل</button>
+  <button class="scr-btn" id="sb2" onclick="switchScreen(2)"><span class="si">🔗</span>طابق</button>
+  <button class="scr-btn" id="sb3" onclick="switchScreen(3)"><span class="si">❓</span>اختبار</button>
+  <button class="scr-btn" id="sb4" onclick="switchScreen(4)"><span class="si">📖</span>قصة</button>
+  <button class="scr-btn" id="sb5" onclick="switchScreen(5)"><span class="si">🎵</span>أغنية</button>
+</div>
+
+<!-- ── TOPIC TABS ── -->
+<div class="topics-wrap">
+  <div class="topics-row" id="topicsRow"></div>
+</div>
+
+<!-- ── CARD ── -->
+<div class="card" id="mainCard">
+
+  <!-- DONE OVERLAY -->
+  <div class="done-overlay" id="doneScreen">
+    <div class="done-trophy">🏆</div>
+    <div class="done-stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+    <div class="done-title">أحسنتَ! ممتاز! 🎉</div>
+    <div class="done-sub" id="doneSub">أنهيتَ الموضوع بنجاح<br>You completed this topic!</div>
+    <div class="done-xp" id="doneXpLbl">+20 نقطة ⚡</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+      <button class="done-restart" onclick="closeDone()">🔄 إعادة الموضوع</button>
+      <button class="done-restart" style="background:linear-gradient(135deg,#3B7BFF,#1A3DB0);box-shadow:0 5px 0 #0D1F6B;" onclick="goHome()">🏠 الرئيسية</button>
+    </div>
+    <button onclick="goNextTopic()" style="margin-top:6px;padding:9px 22px;border-radius:14px;
+      background:rgba(0,212,170,.12);border:1.5px solid rgba(0,212,170,.3);
+      color:#00D4AA;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;">
+      ▶ الموضوع التالي
+    </button>
+  </div>
+
+  <!-- ══ P0: DIALOGUE ══ -->
+  <div class="panel show" id="p0">
+    <div class="stage">
+      <div class="char" id="cS" onclick="speakNow()">
+        <div class="char-body" id="bodyS">
+          <div class="char-glow"></div>
+          <!-- Salma inline SVG character -->
+          <svg viewBox="0 0 100 130" class="salma-svg" xmlns="http://www.w3.org/2000/svg">
+            <!-- Dress/body -->
+            <ellipse cx="50" cy="105" rx="28" ry="20" fill="#FF3D9A" opacity=".9"/>
+            <rect x="34" y="78" width="32" height="35" rx="8" fill="#FF3D9A"/>
+            <!-- Arms animated -->
+            <g id="sArm">
+              <rect x="14" y="82" width="22" height="9" rx="4.5" fill="#FDDBB4" transform="rotate(12,25,87)"/>
+              <rect x="64" y="82" width="22" height="9" rx="4.5" fill="#FDDBB4" transform="rotate(-12,75,87)"/>
+            </g>
+            <!-- Neck -->
+            <rect x="44" y="68" width="12" height="14" rx="5" fill="#FDDBB4"/>
+            <!-- Head -->
+            <ellipse cx="50" cy="52" rx="22" ry="23" fill="#FDDBB4"/>
+            <!-- Hair -->
+            <ellipse cx="50" cy="34" rx="22" ry="12" fill="#8B4513"/>
+            <rect x="28" y="32" width="8" height="28" rx="4" fill="#8B4513"/>
+            <rect x="64" y="32" width="8" height="28" rx="4" fill="#8B4513"/>
+            <!-- Eyes -->
+            <ellipse cx="41" cy="50" rx="4" ry="4.5" fill="#fff"/>
+            <ellipse cx="59" cy="50" rx="4" ry="4.5" fill="#fff"/>
+            <circle cx="42" cy="51" r="2.5" fill="#3B2010"/>
+            <circle cx="60" cy="51" r="2.5" fill="#3B2010"/>
+            <circle cx="43" cy="50" r="1" fill="#fff"/>
+            <circle cx="61" cy="50" r="1" fill="#fff"/>
+            <!-- Blush -->
+            <ellipse cx="37" cy="57" rx="4" ry="2.5" fill="#FFB3C8" opacity=".7"/>
+            <ellipse cx="63" cy="57" rx="4" ry="2.5" fill="#FFB3C8" opacity=".7"/>
+            <!-- Mouth -->
+            <path d="M44 62 Q50 68 56 62" stroke="#C05080" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Flower in hair -->
+            <circle cx="69" cy="33" r="5" fill="#FF3D9A"/>
+            <circle cx="69" cy="33" r="2.5" fill="#FFB800"/>
+            <!-- Shoes -->
+            <ellipse cx="42" cy="123" rx="8" ry="4" fill="#C20060"/>
+            <ellipse cx="58" cy="123" rx="8" ry="4" fill="#C20060"/>
+          </svg>
+        </div>
+        <div class="waves"><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div></div>
+        <div class="char-tag tag-s">💖 سلمى</div>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="char" id="cY" onclick="speakNow()">
+        <div class="char-body" id="bodyY">
+          <div class="char-glow"></div>
+          <!-- Youssef inline SVG character -->
+          <svg viewBox="0 0 100 130" class="youssef-svg" xmlns="http://www.w3.org/2000/svg">
+            <!-- Pants -->
+            <rect x="33" y="95" width="15" height="28" rx="5" fill="#1A3DB0"/>
+            <rect x="52" y="95" width="15" height="28" rx="5" fill="#1A3DB0"/>
+            <!-- Shirt -->
+            <rect x="30" y="72" width="40" height="30" rx="8" fill="#3B7BFF"/>
+            <!-- Collar -->
+            <polygon points="50,72 44,80 50,85 56,80" fill="#fff" opacity=".9"/>
+            <!-- Arms -->
+            <rect x="12" y="76" width="20" height="10" rx="5" fill="#FDDBB4" transform="rotate(8,22,81)"/>
+            <rect x="68" y="76" width="20" height="10" rx="5" fill="#FDDBB4" transform="rotate(-8,78,81)"/>
+            <!-- Neck -->
+            <rect x="44" y="60" width="12" height="15" rx="5" fill="#FDDBB4"/>
+            <!-- Head -->
+            <ellipse cx="50" cy="44" rx="22" ry="22" fill="#FDDBB4"/>
+            <!-- Hair -->
+            <ellipse cx="50" cy="26" rx="21" ry="10" fill="#3D2B1F"/>
+            <rect x="29" y="26" width="6" height="14" rx="3" fill="#3D2B1F"/>
+            <rect x="65" y="26" width="6" height="14" rx="3" fill="#3D2B1F"/>
+            <!-- Eyes -->
+            <ellipse cx="40" cy="42" rx="4" ry="4.5" fill="#fff"/>
+            <ellipse cx="60" cy="42" rx="4" ry="4.5" fill="#fff"/>
+            <circle cx="41" cy="43" r="2.5" fill="#3B2010"/>
+            <circle cx="61" cy="43" r="2.5" fill="#3B2010"/>
+            <circle cx="42" cy="42" r="1" fill="#fff"/>
+            <circle cx="62" cy="42" r="1" fill="#fff"/>
+            <!-- Eyebrows -->
+            <path d="M36 36 Q40 34 44 36" stroke="#3D2B1F" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M56 36 Q60 34 64 36" stroke="#3D2B1F" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Mouth -->
+            <path d="M44 54 Q50 60 56 54" stroke="#C05040" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Shoes -->
+            <ellipse cx="40" cy="122" rx="9" ry="4" fill="#1A1248"/>
+            <ellipse cx="60" cy="122" rx="9" ry="4" fill="#1A1248"/>
+          </svg>
+        </div>
+        <div class="waves"><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div></div>
+        <div class="char-tag tag-y">💙 يوسف</div>
+      </div>
+    </div>
+
+    <div class="dlg">
+      <div class="spk-tab" id="spkTab">سلمى 💬</div>
+      <p class="en-txt" id="enTxt" dir="ltr">Loading...</p>
+      <p class="ar-txt" id="arTxt">جارٍ التحميل...</p>
+      <div class="tip-bar" id="tipTxt">💡 ...</div>
+    </div>
+
+    <div class="prog-row">
+      <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:5%"></div></div>
+      <div class="prog-lbl" id="progLbl">1 / 15</div>
+    </div>
+
+    <div class="ctrl">
+      <button class="btn btn-prev" onclick="prev()">◀ السابق</button>
+      <button class="btn btn-play" onclick="speakNow()">🔊</button>
+      <button class="btn btn-next" onclick="next()">التالي ▶</button>
+    </div>
+  </div>
+
+  <!-- ══ P1: FILL IN THE BLANK ══ -->
+  <div class="panel" id="p1">
+    <div class="game-header">
+      <div class="game-title">✏️ أكمل الجملة</div>
+      <div class="game-sub">اختر الكلمة الصحيحة لإكمال الجملة</div>
+    </div>
+    <div class="fib-area" id="fibArea"></div>
+    <div class="fib-choices" id="fibChoices"></div>
+    <div class="ctrl">
+      <button class="btn btn-prev" onclick="fibPrev()">◀ السابق</button>
+      <button class="btn btn-play" onclick="fibSpeak()">🔊</button>
+      <button class="btn btn-next" onclick="fibNext()">التالي ▶</button>
+    </div>
+  </div>
+
+  <!-- ══ P2: MATCH ══ -->
+  <div class="panel" id="p2">
+    <div class="game-header">
+      <div class="game-title">🔗 طابق الكلمة</div>
+      <div class="game-sub">اختر الإنجليزي ثم اختر العربي المقابل</div>
+    </div>
+    <div class="match-score">
+      <span class="match-score-lbl">النقاط</span>
+      <span class="match-score-val" id="matchScoreVal">0 / 0</span>
+    </div>
+    <div class="match-grid" id="matchGrid"></div>
+    <div class="ctrl" style="padding-bottom:14px;">
+      <button class="btn btn-next" style="flex:1" onclick="buildMatch()">🔀 جولة جديدة</button>
+    </div>
+  </div>
+
+  <!-- ══ P3: QUIZ ══ -->
+  <div class="panel" id="p3">
+    <div class="game-header">
+      <div class="game-title">❓ اختبار سريع</div>
+      <div class="game-sub" id="quizSubHeader">اختر الإجابة الصحيحة</div>
+    </div>
+    <div class="quiz-area" id="quizArea"></div>
+  </div>
+
+  <!-- ══ P4: STORY ══ -->
+  <div class="panel" id="p4">
+    <div class="game-header">
+      <div class="game-title" id="storyTitle">📖 قصة سلمى ويوسف</div>
+      <div class="game-sub" id="storySubtitle">اقرأ واستمع!</div>
+    </div>
+    <div class="story-area" id="storyArea"></div>
+    <div class="story-nav">
+      <button class="btn btn-prev" style="flex:1" onclick="storyPrev()">◀ السابق</button>
+      <button class="btn btn-play" onclick="storySpeak()">🔊</button>
+      <button class="btn btn-next" style="flex:1" onclick="storyNext()">التالي ▶</button>
+    </div>
+  </div>
+
+  <!-- ══ P5: SONG ══ -->
+  <div class="panel" id="p5">
+    <div class="game-header">
+      <div class="game-title">🎵 أغنية تعليمية</div>
+    </div>
+    <div class="song-area" id="songArea"></div>
+    <div class="song-ctrl">
+      <button class="song-play-btn" onclick="playSong()">▶ غنّي مع سلمى ويوسف!</button>
+    </div>
+  </div>
+
+</div><!-- .card -->
+
+<div class="bottom-bar"><span>🌟 تعلّم · العب · تميّز 🌟</span></div>
+</div><!-- .app -->
+
+<script>
+/* ═══════════════════════════════════════
+   PARTICLE CANVAS
+═══════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('bgCanvas'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  const CLR=['#7C4DFF','#FF3D9A','#FFB800','#00D4AA','#3B7BFF'];
+  function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  function init(){
+    pts=[];const n=Math.min(55,Math.floor(W*H/20000));
+    for(let i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+      r:Math.random()*1.6+.4,o:Math.random()*.35+.07,
+      c:CLR[i%CLR.length],p:Math.random()*Math.PI*2,ps:.015+Math.random()*.02});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      p.p+=p.ps;
+      const r=p.r*(1+.25*Math.sin(p.p));
+      ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);
+      ctx.fillStyle=p.c;ctx.globalAlpha=p.o;ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.hypot(dx,dy);
+      if(d<85){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(255,255,255,${.035*(1-d/85)})`;ctx.lineWidth=.5;ctx.stroke();}
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',()=>{rsz();init();});
+  rsz();init();draw();
+})();
+
+/* ═══════════════════════════════════════
+   DATA
+═══════════════════════════════════════ */
+const THEMES={
+  greet:{bg1:'#080B1A',bg2:'#0D1228',a1:'rgba(124,77,255,.12)',a2:'rgba(255,61,154,.10)'},
+  school:{bg1:'#071220',bg2:'#0A1A2E',a1:'rgba(59,123,255,.13)',a2:'rgba(0,212,170,.09)'},
+  nature:{bg1:'#071510',bg2:'#0B1F14',a1:'rgba(0,212,170,.13)',a2:'rgba(0,180,100,.09)'},
+  food:{bg1:'#1A0A08',bg2:'#200D0B',a1:'rgba(255,107,107,.10)',a2:'rgba(255,184,0,.10)'},
+  numbers:{bg1:'#0D0820',bg2:'#130E2A',a1:'rgba(124,77,255,.13)',a2:'rgba(59,123,255,.09)'},
+  animals:{bg1:'#0A1508',bg2:'#101E0D',a1:'rgba(0,180,80,.12)',a2:'rgba(255,184,0,.09)'},
+  body:{bg1:'#1A0810',bg2:'#220D18',a1:'rgba(255,61,154,.12)',a2:'rgba(255,107,107,.09)'},
+  family:{bg1:'#0A0D20',bg2:'#10122A',a1:'rgba(59,123,255,.12)',a2:'rgba(124,77,255,.09)'},
+};
+
+const TOPICS=[
+  {id:'greet',icon:'👋',label:'التحيات',
+   lines:[
+    {s:'salma',  en:"Good morning, Youssef!",       ar:"صباح الخير يا يوسف!",         tip:"💡 Good morning = صباح الخير"},
+    {s:'youssef',en:"Good morning, Salma! How are you?", ar:"صباح النور يا سلمى! كيف حالكِ؟", tip:"💡 How are you? = كيف حالكَ/كِ؟"},
+    {s:'salma',  en:"I am fine, thank you!",         ar:"أنا بخير، شكراً!",             tip:"💡 I am fine = أنا بخير"},
+    {s:'youssef',en:"I feel great today!",            ar:"أشعر بشكل رائع اليوم!",        tip:"💡 I feel great = أشعر بشكل رائع"},
+    {s:'salma',  en:"What is your favourite day?",   ar:"ما هو يومك المفضّل؟",           tip:"💡 Favourite = المفضّل"},
+    {s:'youssef',en:"Friday is my favourite day!",   ar:"الجمعة هو يومي المفضّل!",       tip:"💡 Friday = الجمعة"},
+    {s:'salma',  en:"I love Fridays too!",            ar:"أنا أيضاً أحب الجمعة!",         tip:"💡 I love = أنا أحب"},
+    {s:'youssef',en:"Have a great day, Salma!",      ar:"أتمنى لكِ يوماً رائعاً يا سلمى!", tip:"💡 Have a great day = أتمنى لك يوماً رائعاً"},
+    {s:'salma',  en:"You too! Take care!",            ar:"وأنتَ كذلك! اعتنِ بنفسك!",       tip:"💡 Take care = اعتنِ بنفسك"},
+    {s:'youssef',en:"Goodbye, see you tomorrow!",    ar:"وداعاً، أراكِ غداً!",            tip:"💡 Goodbye = وداعاً · Tomorrow = غداً"},
+   ]},
+  {id:'school',icon:'🏫',label:'المدرسة',
+   lines:[
+    {s:'salma',  en:"What time does school start?",  ar:"في أي ساعة تبدأ المدرسة؟",      tip:"💡 What time? = في أي ساعة؟"},
+    {s:'youssef',en:"School starts at eight o'clock.",ar:"تبدأ في الساعة الثامنة.",       tip:"💡 Eight o'clock = الساعة الثامنة"},
+    {s:'salma',  en:"What subjects do you have?",    ar:"ما المواد التي لديك؟",            tip:"💡 Subjects = المواد الدراسية"},
+    {s:'youssef',en:"I have Maths and Science!",     ar:"لديّ رياضيات وعلوم!",             tip:"💡 Maths=رياضيات · Science=علوم"},
+    {s:'salma',  en:"I love Art class!",              ar:"أنا أحب حصة الرسم!",              tip:"💡 Art = رسم/فن"},
+    {s:'youssef',en:"Do you have homework today?",   ar:"هل لديكِ واجب اليوم؟",            tip:"💡 Homework = الواجب المنزلي"},
+    {s:'salma',  en:"Yes, I must write sentences.",  ar:"نعم، يجب أن أكتب جمل.",          tip:"💡 I must = يجب عليّ"},
+    {s:'youssef',en:"Let's study together!",          ar:"هيّا ندرس معاً!",                  tip:"💡 Let's = هيّا بنا"},
+    {s:'salma',  en:"Great idea! Learning is fun.",  ar:"فكرة رائعة! التعلّم ممتع.",       tip:"💡 Fun = ممتع"},
+    {s:'youssef',en:"Practice makes perfect!",       ar:"الممارسة تصنع الكمال!",             tip:"💡 مثل إنجليزي شهير"},
+   ]},
+  {id:'nature',icon:'🌿',label:'الطبيعة',
+   lines:[
+    {s:'salma',  en:"Look at these beautiful flowers!",ar:"انظر إلى هذه الزهور الجميلة!", tip:"💡 Flowers = زهور · Beautiful = جميل"},
+    {s:'youssef',en:"Are those roses?",               ar:"هل تلك وُرود؟",                  tip:"💡 Roses = وُرود"},
+    {s:'salma',  en:"Yes! Roses smell amazing.",      ar:"نعم! رائحة الورود رائعة.",       tip:"💡 Smell = رائحة/يشمّ"},
+    {s:'youssef',en:"I see a big tree over there!",   ar:"أرى شجرة كبيرة هناك!",           tip:"💡 Tree = شجرة · Big = كبير"},
+    {s:'salma',  en:"It is one hundred years old!",   ar:"عمرها مئة سنة!",                 tip:"💡 One hundred = مئة"},
+    {s:'youssef',en:"Wow! I hear a bird singing!",    ar:"واو! أسمع طيراً يغنّي!",          tip:"💡 Bird = طائر · Singing = يغنّي"},
+    {s:'salma',  en:"It is a sparrow!",               ar:"إنه عصفور!",                      tip:"💡 Sparrow = عصفور"},
+    {s:'youssef',en:"Let's water the plants!",        ar:"هيّا نسقي النباتات!",              tip:"💡 Water (verb) = يسقي"},
+    {s:'salma',  en:"Spring is my favourite season.", ar:"الربيع هو فصلي المفضّل.",        tip:"💡 Spring = الربيع · Season = فصل"},
+    {s:'youssef',en:"We must protect nature!",        ar:"يجب أن نحمي الطبيعة!",            tip:"💡 Protect = يحمي"},
+   ]},
+  {id:'food',icon:'🍎',label:'الطعام',
+   lines:[
+    {s:'salma',  en:"Are you hungry?",                ar:"هل أنتَ جائع؟",                  tip:"💡 Hungry = جائع"},
+    {s:'youssef',en:"Yes! What is for lunch?",         ar:"نعم! ماذا في الغداء؟",            tip:"💡 Lunch = الغداء"},
+    {s:'salma',  en:"Rice and grilled chicken!",       ar:"أرز ودجاج مشوي!",                tip:"💡 Grilled = مشوي · Rice = أرز"},
+    {s:'youssef',en:"That sounds delicious!",          ar:"هذا يبدو لذيذاً!",               tip:"💡 Delicious = لذيذ"},
+    {s:'salma',  en:"My favourite fruit is mango.",    ar:"فاكهتي المفضلة هي المانجو.",     tip:"💡 Fruit = فاكهة · Mango = مانجو"},
+    {s:'youssef',en:"I love watermelon!",              ar:"أنا أحب البطيخ!",                 tip:"💡 Watermelon = بطيخ"},
+    {s:'salma',  en:"Eat five fruits every day!",      ar:"كل خمس حصص فاكهة يومياً!",      tip:"💡 Five a day = قاعدة صحة مشهورة"},
+    {s:'youssef',en:"And drink eight glasses of water!", ar:"واشرب ثمانية أكواب ماء!",       tip:"💡 Glasses = أكواب · Water = ماء"},
+    {s:'salma',  en:"Healthy food makes us strong.",  ar:"الطعام الصحي يجعلنا أقوياء.",    tip:"💡 Healthy = صحي · Strong = قوي"},
+    {s:'youssef',en:"Eat well, stay healthy!",         ar:"كل جيداً، ابقَ بصحة!",            tip:"💡 Stay healthy = ابقَ بصحة"},
+   ]},
+  {id:'animals',icon:'🐾',label:'الحيوانات',
+   lines:[
+    {s:'salma',  en:"Do you like animals?",           ar:"هل تحب الحيوانات؟",               tip:"💡 Animals = حيوانات"},
+    {s:'youssef',en:"Yes! I love dogs and cats!",      ar:"نعم! أحب الكلاب والقطط!",         tip:"💡 Dog = كلب · Cat = قطة"},
+    {s:'salma',  en:"I have a cat. Her name is Luna.", ar:"لديّ قطة. اسمها لونا.",          tip:"💡 Her name is = اسمها"},
+    {s:'youssef',en:"What does a cat say?",            ar:"ماذا تقول القطة؟",                tip:"💡 What does it say? = ماذا يقول/تقول؟"},
+    {s:'salma',  en:"A cat says meow!",                ar:"القطة تقول مياو!",                tip:"💡 Meow = صوت القطة"},
+    {s:'youssef',en:"A dog says woof woof!",           ar:"الكلب يقول واف واف!",             tip:"💡 Woof = صوت الكلب"},
+    {s:'salma',  en:"What is the biggest animal?",    ar:"ما أكبر حيوان؟",                  tip:"💡 Biggest = الأكبر"},
+    {s:'youssef',en:"The elephant is the biggest!",   ar:"الفيل هو الأكبر!",               tip:"💡 Elephant = فيل"},
+    {s:'salma',  en:"The cheetah is the fastest!",    ar:"الفهد هو الأسرع!",                tip:"💡 Cheetah = فهد · Fastest = الأسرع"},
+    {s:'youssef',en:"Animals are amazing!",            ar:"الحيوانات مذهلة!",                tip:"💡 Amazing = مذهل"},
+   ]},
+  {id:'body',icon:'🫀',label:'الجسم',
+   lines:[
+    {s:'salma',  en:"Can you point to your head?",    ar:"هل تستطيع أن تشير إلى رأسك؟",    tip:"💡 Head = رأس · Point to = يشير إلى"},
+    {s:'youssef',en:"Yes! Head, shoulders, knees, toes!", ar:"نعم! رأس، أكتاف، ركب، أصابع!", tip:"💡 أغنية تعليمية مشهورة!"},
+    {s:'salma',  en:"How many fingers do you have?",  ar:"كم إصبعاً لديك؟",                tip:"💡 Fingers = أصابع اليد"},
+    {s:'youssef',en:"I have ten fingers!",             ar:"لديّ عشرة أصابع!",               tip:"💡 Ten = عشرة"},
+    {s:'salma',  en:"What do we use our eyes for?",   ar:"ماذا نستخدم عيوننا؟",             tip:"💡 Eyes = عيون · Use = نستخدم"},
+    {s:'youssef',en:"We use our eyes to see!",         ar:"نستخدم عيوننا للرؤية!",           tip:"💡 To see = للرؤية"},
+    {s:'salma',  en:"What do we use our ears for?",   ar:"ماذا نستخدم آذاننا؟",             tip:"💡 Ears = آذان"},
+    {s:'youssef',en:"We use our ears to hear!",        ar:"نستخدم آذاننا للسمع!",            tip:"💡 To hear = للسمع"},
+    {s:'salma',  en:"Brush your teeth every day!",    ar:"افرك أسنانك كل يوم!",             tip:"💡 Brush teeth = يفرك الأسنان"},
+    {s:'youssef',en:"A healthy body is a happy body!", ar:"الجسم الصحي جسم سعيد!",          tip:"💡 Healthy body = جسم صحي"},
+   ]},
+  {id:'family',icon:'👨‍👩‍👧‍👦',label:'الأسرة',
+   lines:[
+    {s:'salma',  en:"Tell me about your family!",     ar:"أخبرني عن عائلتك!",               tip:"💡 Family = عائلة/أسرة"},
+    {s:'youssef',en:"I have a mum, dad and a sister!", ar:"لديّ أمّ وأب وأخت!",              tip:"💡 Mum=أمّ · Dad=أب · Sister=أخت"},
+    {s:'salma',  en:"I have a brother. His name is Omar.", ar:"لديّ أخ. اسمه عمر.",        tip:"💡 Brother = أخ · His name is = اسمه"},
+    {s:'youssef',en:"Do you have grandparents?",       ar:"هل لديكِ أجداد؟",                 tip:"💡 Grandparents = أجداد"},
+    {s:'salma',  en:"Yes! Grandma and Grandpa!",       ar:"نعم! جدّتي وجدّي!",               tip:"💡 Grandma = جدّة · Grandpa = جدّ"},
+    {s:'youssef',en:"My grandma is very kind.",        ar:"جدّتي طيبة جداً.",                tip:"💡 Kind = طيب/لطيف"},
+    {s:'salma',  en:"My mum is a teacher.",            ar:"أمّي مدرّسة.",                     tip:"💡 Teacher = مدرّس/ة"},
+    {s:'youssef',en:"My dad is a doctor.",             ar:"أبي طبيب.",                        tip:"💡 Doctor = طبيب"},
+    {s:'salma',  en:"I love my family so much!",       ar:"أحب عائلتي كثيراً!",               tip:"💡 So much = كثيراً جداً"},
+    {s:'youssef',en:"Family is the most important!",   ar:"الأسرة هي الأهم!",                tip:"💡 Most important = الأهم"},
+   ]},
+];
+
+/* ═══ STORIES ═══ */
+const STORIES={
+  greet:{title:"📖 صباح في الحديقة",subtitle:"A Morning in the Garden",
+    scenes:[
+      {type:'narrator',en:"One sunny morning, Salma went to the park.",ar:"في صباح مشمس، ذهبت سلمى إلى الحديقة."},
+      {type:'salma',en:"Good morning! What a beautiful day!",ar:"صباح الخير! يا له من يوم جميل!"},
+      {type:'narrator',en:"Suddenly, she saw her friend Youssef.",ar:"فجأةً رأت صديقها يوسف."},
+      {type:'youssef',en:"Salma! Good morning! How are you?",ar:"سلمى! صباح الخير! كيف حالكِ؟"},
+      {type:'salma',en:"I am great! I love mornings!",ar:"أنا بخير! أحب الصباح!"},
+      {type:'youssef',en:"Me too! The birds are singing!",ar:"وأنا كذلك! الطيور تغنّي!"},
+      {type:'salma',en:"Let's walk together!",ar:"هيّا نمشي معاً!"},
+      {type:'narrator',en:"And they walked happily in the park together.",ar:"ومشيا بسعادة في الحديقة معاً."},
+    ]},
+  animals:{title:"📖 يوم في حديقة الحيوان",subtitle:"A Day at the Zoo",
+    scenes:[
+      {type:'narrator',en:"Salma and Youssef visited the zoo.",ar:"زارت سلمى ويوسف حديقة الحيوانات."},
+      {type:'salma',en:"Look! There is a big elephant!",ar:"انظر! هناك فيل كبير!"},
+      {type:'youssef',en:"Wow! It is so huge!",ar:"واو! إنه ضخم جداً!"},
+      {type:'salma',en:"And there is a lion!",ar:"وهناك أسد!"},
+      {type:'youssef',en:"What does a lion say?",ar:"ماذا يقول الأسد؟"},
+      {type:'salma',en:"A lion says ROAR!",ar:"الأسد يقول زئير!"},
+      {type:'narrator',en:"They laughed and enjoyed their day.",ar:"ضحكا واستمتعا بيومهما."},
+    ]},
+  food:{title:"📖 وقت الغداء",subtitle:"Lunchtime",
+    scenes:[
+      {type:'narrator',en:"It was lunchtime at school.",ar:"كان وقت الغداء في المدرسة."},
+      {type:'salma',en:"I am so hungry!",ar:"أنا جائعة جداً!"},
+      {type:'youssef',en:"What did you bring for lunch?",ar:"ماذا أحضرتِ للغداء؟"},
+      {type:'salma',en:"Rice and chicken! And an apple!",ar:"أرز ودجاج! وتفاحة!"},
+      {type:'youssef',en:"I have a sandwich and a banana!",ar:"لديّ شطيرة وموزة!"},
+      {type:'salma',en:"Healthy food makes us smart!",ar:"الطعام الصحي يجعلنا أذكياء!"},
+      {type:'youssef',en:"Yes! Let's eat!",ar:"نعم! هيّا نأكل!"},
+    ]},
+};
+const DEFAULT_STORY='greet';
+
+/* ═══ SONGS ═══ */
+const SONGS={
+  greet:{title:"🎵 Hello Song · أغنية المرحبا",icon:"🎤",
+   lines:[
+    {en:"Hello, hello! How are you today?",ar:"مرحبا، مرحبا! كيف حالك اليوم؟"},
+    {en:"I am fine, I am great, hip hip hooray!",ar:"أنا بخير، أنا رائع، هيب هيب هوراي!"},
+    {en:"Hello to Salma, hello to Youssef!",ar:"مرحبا لسلمى، مرحبا ليوسف!"},
+    {en:"Learning English every single day!",ar:"نتعلم الإنجليزية كل يوم!"},
+    {en:"Good morning sun, good morning sky!",ar:"صباح الخير يا شمس، صباح الخير يا سماء!"},
+    {en:"Good morning friends, oh my oh my!",ar:"صباح الخير يا أصدقاء، يا إلهي!"},
+   ]},
+  animals:{title:"🎵 Animal Song · أغنية الحيوانات",icon:"🐾",
+   lines:[
+    {en:"The cat says meow, the dog says woof!",ar:"القطة تقول مياو، والكلب يقول واف!"},
+    {en:"The cow says moo up on the roof!",ar:"البقرة تقول خوار على السطح!"},
+    {en:"The lion roars, the bird sings sweet,",ar:"الأسد يزأر، والطائر يغنّي بحلاوة،"},
+    {en:"Animals all have their own heartbeat!",ar:"كل الحيوانات لها نبضاتها الخاصة!"},
+    {en:"Big elephant, tiny little bee,",ar:"الفيل الضخم، والنحلة الصغيرة الجميلة،"},
+    {en:"All God's creatures live so happily!",ar:"كل مخلوقات الله تعيش بسعادة!"},
+   ]},
+  food:{title:"🎵 Healthy Food Song · أغنية الطعام الصحي",icon:"🥦",
+   lines:[
+    {en:"Eat your fruits and eat your greens!",ar:"كل الفواكه وكل الخضروات!"},
+    {en:"Healthy food is what it means!",ar:"هذا ما يعنيه الطعام الصحي!"},
+    {en:"Apples, mangoes, oranges too,",ar:"تفاح، مانجو، وبرتقال أيضاً،"},
+    {en:"Healthy food is good for you!",ar:"الطعام الصحي مفيد لك!"},
+    {en:"Drink your water, every day,",ar:"اشرب ماءك كل يوم،"},
+    {en:"Keep the sickness far away!",ar:"أبقِ المرض بعيداً!"},
+   ]},
+};
+
+/* ═══ FILL IN THE BLANK DATA ═══ */
+const FIB_DATA={
+  greet:[
+    {en:"Good ___ , Salma!",blank:"morning",choices:["morning","night","sleep","hello"],ar:"صباح الخير يا سلمى!"},
+    {en:"How ___ you today?",blank:"are",choices:["are","is","am","do"],ar:"كيف حالكِ اليوم؟"},
+    {en:"I am ___ , thank you!",blank:"fine",choices:["fine","good","bad","sick"],ar:"أنا بخير، شكراً!"},
+    {en:"Have a ___ day!",blank:"great",choices:["great","bad","long","small"],ar:"أتمنى لكَ يوماً رائعاً!"},
+    {en:"See you ___!",blank:"tomorrow",choices:["tomorrow","yesterday","now","never"],ar:"أراكَ غداً!"},
+  ],
+  animals:[
+    {en:"A dog says ___ !",blank:"woof",choices:["woof","meow","moo","roar"],ar:"الكلب يقول واف!"},
+    {en:"A cat says ___ !",blank:"meow",choices:["meow","woof","chirp","moo"],ar:"القطة تقول مياو!"},
+    {en:"The ___ is the biggest animal.",blank:"elephant",choices:["elephant","cat","bird","fish"],ar:"الفيل هو الأكبر."},
+    {en:"I ___ dogs and cats!",blank:"love",choices:["love","hate","see","hear"],ar:"أحب الكلاب والقطط!"},
+    {en:"The cheetah is the ___!",blank:"fastest",choices:["fastest","biggest","smallest","tallest"],ar:"الفهد هو الأسرع!"},
+  ],
+  food:[
+    {en:"Are you ___?",blank:"hungry",choices:["hungry","happy","tired","cold"],ar:"هل أنتَ جائع؟"},
+    {en:"I love ___!",blank:"mango",choices:["mango","door","sky","paper"],ar:"أنا أحب المانجو!"},
+    {en:"Healthy food makes us ___.",blank:"strong",choices:["strong","weak","sad","slow"],ar:"الطعام الصحي يجعلنا أقوياء."},
+    {en:"Drink eight ___ of water!",blank:"glasses",choices:["glasses","plates","bags","boxes"],ar:"اشرب ثمانية أكواب من الماء!"},
+    {en:"Eat ___ every day!",blank:"fruits",choices:["fruits","rocks","papers","shoes"],ar:"كل فاكهة كل يوم!"},
+  ],
+};
+
+/* ═══ QUIZ DATA ═══ */
+const QUIZ_DATA={
+  greet:[
+    {q:"What does 'Good morning' mean?",qa:"ماذا تعني؟",ans:"صباح الخير",choices:["صباح الخير","مساء الخير","وداعاً","مرحبا"]},
+    {q:"How do you say 'أنا بخير' in English?",qa:"كيف تقول؟",ans:"I am fine",choices:["I am fine","I am sad","I am hungry","I am late"]},
+    {q:"What does 'See you tomorrow' mean?",qa:"ماذا تعني؟",ans:"أراكَ غداً",choices:["أراكَ غداً","مع السلامة","صباح الخير","كيف حالك"]},
+    {q:"Complete: 'Have a ___ day!'",qa:"أكمل!",ans:"great",choices:["great","bad","sad","hot"]},
+    {q:"What does 'Take care' mean?",qa:"ماذا تعني؟",ans:"اعتنِ بنفسك",choices:["اعتنِ بنفسك","كل جيداً","العب","اجلس"]},
+  ],
+  animals:[
+    {q:"What is 'فيل' in English?",qa:"كيف تقول؟",ans:"Elephant",choices:["Elephant","Lion","Tiger","Bear"]},
+    {q:"What does a cat say?",qa:"ماذا تقول القطة؟",ans:"Meow",choices:["Meow","Woof","Roar","Moo"]},
+    {q:"What is 'أسد' in English?",qa:"كيف تقول؟",ans:"Lion",choices:["Lion","Dog","Cat","Bird"]},
+    {q:"What is the fastest animal?",qa:"ما أسرع حيوان؟",ans:"Cheetah",choices:["Cheetah","Elephant","Turtle","Fish"]},
+    {q:"What is 'كلب' in English?",qa:"كيف تقول؟",ans:"Dog",choices:["Dog","Cat","Bird","Fish"]},
+  ],
+  food:[
+    {q:"What is 'جائع' in English?",qa:"كيف تقول؟",ans:"Hungry",choices:["Hungry","Happy","Tired","Sad"]},
+    {q:"What is 'بطيخ' in English?",qa:"كيف تقول؟",ans:"Watermelon",choices:["Watermelon","Apple","Mango","Orange"]},
+    {q:"Complete: 'Healthy food makes us ___'",qa:"أكمل!",ans:"Strong",choices:["Strong","Weak","Slow","Small"]},
+    {q:"What is 'فاكهة' in English?",qa:"كيف تقول؟",ans:"Fruit",choices:["Fruit","Vegetable","Meat","Bread"]},
+    {q:"How many glasses of water per day?",qa:"كم كوب ماء يومياً؟",ans:"Eight",choices:["Eight","Two","Twenty","Fifty"]},
+  ],
+};
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let topicIdx=0, lineIdx=0, totalXP=0, currentScreen=0;
+let fibIdx=0, fibAnswered=false, selectedFibChoice=null;
+let matchSelected=null, matchScore=0, matchTotal=0;
+let quizIdx=0, quizScore=0, quizAnswered=false;
+let storyIdx=0, storyLineIdx=0;
+let songLineIdx=-1;
+let autoPlay=true;
+let isLight=false;
+
+/* ═══════════════════════════════════════
+   SPEECH
+═══════════════════════════════════════ */
+let voices=[];
+if(window.speechSynthesis){
+  voices=speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged=()=>{voices=speechSynthesis.getVoices();};
+}
+setTimeout(()=>{if(window.speechSynthesis)voices=speechSynthesis.getVoices();},800);
+
+function getVoice(g){
+  const en=voices.filter(v=>v.lang.startsWith('en'));
+  if(g==='f'){
+    return en.find(v=>/female|girl|zira|salli|kimberly|samantha|karen|victoria|fiona|ava|allison/i.test(v.name))
+      ||en.find(v=>!/male|man|david|mark|james|daniel|alex|tom|fred/i.test(v.name))||en[0]||null;
+  }
+  return en.find(v=>/male|man|david|mark|james|daniel|alex|arthur|oliver/i.test(v.name))||en[1]||en[0]||null;
+}
+function speak(txt,spk='salma'){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='en-US';
+  if(spk==='salma'){u.pitch=1.3;u.rate=.82;const v=getVoice('f');if(v)u.voice=v;}
+  else{u.pitch=.9;u.rate=.78;const v=getVoice('m');if(v)u.voice=v;}
+  speechSynthesis.speak(u);
+}
+
+/* ═══════════════════════════════════════
+   THEME & BG
+═══════════════════════════════════════ */
+function applyTheme(tid){
+  const t=THEMES[tid]||THEMES.greet;
+  const bl=document.getElementById('bgLayer');
+  bl.style.cssText=`--theme-bg1:${t.bg1};--theme-bg2:${t.bg2};--theme-accent1:${t.a1};--theme-accent2:${t.a2};`;
+  bl.style.background=`radial-gradient(ellipse 90% 60% at 15% 10%,${t.a1} 0%,transparent 60%),radial-gradient(ellipse 70% 55% at 85% 85%,${t.a2} 0%,transparent 60%),linear-gradient(175deg,${t.bg1} 0%,${t.bg2} 100%)`;
+}
+function toggleTheme(){
+  isLight=!isLight;
+  document.body.classList.toggle('light',isLight);
+  document.getElementById('themeBtn').textContent=isLight?'🌞':'🌙';
+  fbSaveProgress();
+}
+
+/* ═══════════════════════════════════════
+   TABS & SCREEN NAV
+═══════════════════════════════════════ */
+function buildTabs(){
+  const row=document.getElementById('topicsRow');
+  row.innerHTML='';
+  TOPICS.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='t-btn'+(i===topicIdx?' on':'');
+    b.innerHTML=`${t.icon} ${t.label}`;
+    b.onclick=()=>{topicIdx=i;lineIdx=0;applyTheme(t.id);buildTabs();refreshCurrentScreen();};
+    row.appendChild(b);
+  });
+}
+function switchScreen(idx){
+  currentScreen=idx;
+  for(let i=0;i<6;i++){
+    document.getElementById('p'+i).classList.toggle('show',i===idx);
+    document.getElementById('sb'+i).classList.toggle('active',i===idx);
+  }
+  refreshCurrentScreen();
+}
+function refreshCurrentScreen(){
+  if(currentScreen===0)render();
+  else if(currentScreen===1)buildFib();
+  else if(currentScreen===2)buildMatch();
+  else if(currentScreen===3)buildQuiz();
+  else if(currentScreen===4)buildStory();
+  else if(currentScreen===5)buildSong();
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 0 — DIALOGUE
+═══════════════════════════════════════ */
+function render(){
+  const t=TOPICS[topicIdx], ln=t.lines[lineIdx];
+  const isSalma=ln.s==='salma';
+  document.getElementById('cS').className='char'+(isSalma?' active':' idle');
+  document.getElementById('cY').className='char'+(!isSalma?' active':' idle');
+  const tab=document.getElementById('spkTab');
+  tab.textContent=isSalma?'💖 سلمى':'💙 يوسف';
+  tab.style.background=isSalma?'linear-gradient(135deg,#FF3D9A,#C20060)':'linear-gradient(135deg,#3B7BFF,#1A3DB0)';
+  ['enTxt','arTxt','tipTxt'].forEach(id=>{const el=document.getElementById(id);
+    el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+  document.getElementById('enTxt').textContent=ln.en;
+  document.getElementById('arTxt').textContent=ln.ar;
+  document.getElementById('tipTxt').textContent=ln.tip;
+  const pct=((lineIdx+1)/t.lines.length)*100;
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progLbl').textContent=`${lineIdx+1} / ${t.lines.length}`;
+  document.getElementById('xpVal').textContent=totalXP;
+  if(autoPlay)speak(ln.en,ln.s);
+}
+function next(){
+  clickSound(880);
+  const t=TOPICS[topicIdx];
+  if(lineIdx<t.lines.length-1){lineIdx++;totalXP+=2;render();fbSaveProgress();}
+  else{totalXP+=20;showDone();fbSaveProgress();}
+}
+function prev(){
+  clickSound(600);
+  if(lineIdx>0){lineIdx--;render();}else showToast('أنتَ في البداية! 😊');
+}
+function speakNow(){
+  speak(TOPICS[topicIdx].lines[lineIdx].en,TOPICS[topicIdx].lines[lineIdx].s);
+  clickSound(700);
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 1 — FILL IN THE BLANK
+═══════════════════════════════════════ */
+function buildFib(){
+  const tid=TOPICS[topicIdx].id;
+  const data=(FIB_DATA[tid]||FIB_DATA.greet);
+  const item=data[fibIdx%data.length];
+  fibAnswered=false;
+  const area=document.getElementById('fibArea');
+  area.innerHTML='';
+  // Sentence
+  const sBox=document.createElement('div');sBox.className='fib-sentence';
+  const parts=item.en.split('___');
+  sBox.innerHTML=parts[0]+`<span class="fib-blank" id="fibBlankEl">_______</span>`+parts[1];
+  const arDiv=document.createElement('div');arDiv.className='fib-ar';arDiv.textContent=item.ar;
+  area.appendChild(sBox);area.appendChild(arDiv);
+  // Choices
+  const cf=document.getElementById('fibChoices');cf.innerHTML='';
+  const shuffled=[...item.choices].sort(()=>Math.random()-.5);
+  shuffled.forEach(w=>{
+    const btn=document.createElement('button');btn.className='choice-btn';btn.textContent=w;
+    btn.onclick=()=>checkFib(w,item.blank,btn,item);
+    cf.appendChild(btn);
+  });
+}
+function checkFib(word,correct,btn,item){
+  if(fibAnswered)return;
+  const blank=document.getElementById('fibBlankEl');
+  blank.textContent=word;
+  if(word===correct){
+    fibAnswered=true;
+    blank.classList.add('filled');
+    btn.classList.add('correct');
+    totalXP+=5;document.getElementById('xpVal').textContent=totalXP;fbSaveProgress();
+    showToast('✅ صحيح! Correct! +5 XP');
+    speak(item.en,'salma');
+    document.querySelectorAll('.choice-btn').forEach(b=>b.classList.add('used'));
+  }else{
+    blank.classList.add('wrong');
+    btn.classList.add('used');
+    showToast('❌ حاول مرة أخرى!');
+    setTimeout(()=>blank.classList.remove('wrong'),400);
+  }
+}
+function fibNext(){clickSound(880);fibIdx++;buildFib();}
+function fibPrev(){clickSound(600);if(fibIdx>0){fibIdx--;buildFib();}else showToast('هذه أول مسألة!');}
+function fibSpeak(){
+  const tid=TOPICS[topicIdx].id;const data=FIB_DATA[tid]||FIB_DATA.greet;
+  const item=data[fibIdx%data.length];speak(item.en,'salma');
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 2 — MATCH THE WORD
+═══════════════════════════════════════ */
+function buildMatch(){
+  matchSelected=null;matchScore=0;
+  const t=TOPICS[topicIdx];
+  const pairs=t.lines.slice(0,6).map(l=>({en:l.en.split(' ').slice(0,3).join(' ')+'…',
+    ar:l.ar.split(' ').slice(0,3).join(' ')+'…',id:Math.random()}));
+  const enItems=[...pairs].sort(()=>Math.random()-.5);
+  const arItems=[...pairs].sort(()=>Math.random()-.5);
+  matchTotal=pairs.length;
+  document.getElementById('matchScoreVal').textContent=`0 / ${matchTotal}`;
+  const grid=document.getElementById('matchGrid');
+  grid.innerHTML='<div class="match-col" id="matchColEn"></div><div class="match-col" id="matchColAr"></div>';
+  enItems.forEach((p,i)=>{
+    const el=document.createElement('div');el.className='match-item en-item';
+    el.textContent=p.en.split(' ')[0];el.dataset.pair=JSON.stringify(p);el.dataset.side='en';el.dataset.idx=i;
+    el.onclick=()=>matchClick(el,p,'en');
+    document.getElementById('matchColEn').appendChild(el);
+  });
+  arItems.forEach((p,i)=>{
+    const el=document.createElement('div');el.className='match-item';
+    el.textContent=p.ar.split(' ')[0];el.dataset.pair=JSON.stringify(p);el.dataset.side='ar';el.dataset.idx=i;
+    el.onclick=()=>matchClick(el,p,'ar');
+    document.getElementById('matchColAr').appendChild(el);
+  });
+}
+function matchClick(el,pair,side){
+  if(el.classList.contains('matched'))return;
+  if(!matchSelected){matchSelected={el,pair,side};el.classList.add('selected');return;}
+  if(matchSelected.side===side){matchSelected.el.classList.remove('selected');matchSelected={el,pair,side};el.classList.add('selected');return;}
+  const enPair=side==='ar'?matchSelected.pair:pair;
+  const arPair=side==='ar'?pair:matchSelected.pair;
+  const isMatch=JSON.stringify(enPair)===JSON.stringify(arPair);
+  if(isMatch){
+    [matchSelected.el,el].forEach(e=>{e.classList.remove('selected');e.classList.add('matched');});
+    matchScore++;
+    document.getElementById('matchScoreVal').textContent=`${matchScore} / ${matchTotal}`;
+    totalXP+=5;document.getElementById('xpVal').textContent=totalXP;fbSaveProgress();
+    showToast('🎉 تطابق! Match! +5 XP');
+    if(matchScore===matchTotal){setTimeout(()=>showToast('🏆 أحسنتَ! كل الأزواج صحيحة!'),800);}
+  }else{
+    [matchSelected.el,el].forEach(e=>{e.classList.remove('selected');e.classList.add('wrong-flash');
+      setTimeout(()=>e.classList.remove('wrong-flash'),400);});
+    showToast('❌ ليس متطابقاً، حاول مجدداً!');
+  }
+  matchSelected=null;
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 3 — QUIZ
+═══════════════════════════════════════ */
+function buildQuiz(){
+  const tid=TOPICS[topicIdx].id;
+  const qs=(QUIZ_DATA[tid]||QUIZ_DATA.greet);
+  quizIdx=0;quizScore=0;quizAnswered=false;
+  renderQuiz(qs);
+}
+function renderQuiz(qs){
+  const area=document.getElementById('quizArea');
+  if(quizIdx>=qs.length){
+    area.innerHTML=`
+      <div class="quiz-result">
+        <div class="quiz-result-icon">${quizScore>=qs.length*0.8?'🏆':'⭐'}</div>
+        <div class="quiz-result-title">انتهى الاختبار!</div>
+        <div class="quiz-result-sub">أجبتَ على ${quizScore} من ${qs.length} صحيحاً</div>
+        <div class="quiz-result-score">${Math.round(quizScore/qs.length*100)}%</div>
+        <button class="done-restart" onclick="buildQuiz()" style="margin-top:10px">🔄 مجدداً</button>
+      </div>`;
+    return;
+  }
+  const q=qs[quizIdx];quizAnswered=false;
+  const shuffled=[...q.choices].sort(()=>Math.random()-.5);
+  area.innerHTML=`
+    <div class="quiz-q">
+      <div class="quiz-q-num">سؤال ${quizIdx+1} / ${qs.length}</div>
+      <div class="quiz-q-txt" dir="ltr">${q.q}</div>
+      <div class="quiz-q-ar">${q.qa}</div>
+    </div>
+    <div class="quiz-choices">${shuffled.map(c=>`<button class="qc-btn" onclick="checkQuiz(this,'${c.replace(/'/g,"\\'")}','${q.ans.replace(/'/g,"\\'")}')" dir="ltr">${c}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qFb"></div>
+  `;
+  document.getElementById('quizSubHeader').textContent=`سؤال ${quizIdx+1} من ${qs.length}`;
+}
+function checkQuiz(btn,chosen,correct){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const tid=TOPICS[topicIdx].id;const qs=QUIZ_DATA[tid]||QUIZ_DATA.greet;
+  document.querySelectorAll('.qc-btn').forEach(b=>{
+    b.classList.add('answered');
+    if(b.textContent.trim()===correct)b.classList.add('correct');
+  });
+  const fb=document.getElementById('qFb');
+  if(chosen===correct){
+    btn.classList.add('correct');
+    quizScore++;totalXP+=8;document.getElementById('xpVal').textContent=totalXP;fbSaveProgress();
+    fb.textContent='✅ صحيح! Correct! +8 XP';fb.className='quiz-feedback good';
+    speak(correct,'salma');
+  }else{
+    btn.classList.add('wrong');
+    fb.textContent=`❌ الإجابة الصحيحة: ${correct}`;fb.className='quiz-feedback bad';
+  }
+  setTimeout(()=>{quizIdx++;renderQuiz(qs);},1600);
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 4 — STORY
+═══════════════════════════════════════ */
+function buildStory(){
+  const tid=TOPICS[topicIdx].id;
+  const story=STORIES[tid]||STORIES[DEFAULT_STORY];
+  storyLineIdx=0;
+  document.getElementById('storyTitle').textContent=story.title;
+  document.getElementById('storySubtitle').textContent=story.subtitle||'';
+  renderStoryLines(story);
+}
+function renderStoryLines(story){
+  const area=document.getElementById('storyArea');area.innerHTML='';
+  const count=Math.min(storyLineIdx+3,story.scenes.length);
+  for(let i=0;i<=Math.min(storyLineIdx,story.scenes.length-1);i++){
+    const sc=story.scenes[i];
+    const div=document.createElement('div');
+    div.className=`story-scene ${sc.type==='salma'?'salma-scene':sc.type==='youssef'?'youssef-scene':'narrator'}`;
+    div.style.animationDelay=(i===storyLineIdx?.0:.0)+'s';
+    let av='',nm='',cls='';
+    if(sc.type==='salma'){av='💖';nm='سلمى';cls='scene-s';}
+    else if(sc.type==='youssef'){av='💙';nm='يوسف';cls='scene-y';}
+    else{av='📖';nm='الراوي';cls='scene-n';}
+    div.innerHTML=`
+      <div class="scene-avatar ${cls}">${av}</div>
+      <div class="scene-body">
+        <div class="scene-name ${cls}">${nm}</div>
+        <div class="scene-en">${sc.en}</div>
+        <div class="scene-ar">${sc.ar}</div>
+      </div>`;
+    area.appendChild(div);
+  }
+  area.scrollTop=area.scrollHeight;
+  if(storyLineIdx<story.scenes.length)storySpeak();
+}
+function storyNext(){
+  clickSound(880);
+  const tid=TOPICS[topicIdx].id;const story=STORIES[tid]||STORIES[DEFAULT_STORY];
+  if(storyLineIdx<story.scenes.length-1){storyLineIdx++;renderStoryLines(story);}
+  else showToast('🎉 انتهت القصة!');
+}
+function storyPrev(){
+  clickSound(600);
+  const tid=TOPICS[topicIdx].id;const story=STORIES[tid]||STORIES[DEFAULT_STORY];
+  if(storyLineIdx>0){storyLineIdx--;renderStoryLines(story);}
+}
+function storySpeak(){
+  const tid=TOPICS[topicIdx].id;const story=STORIES[tid]||STORIES[DEFAULT_STORY];
+  const sc=story.scenes[storyLineIdx];
+  if(sc)speak(sc.en,sc.type==='youssef'?'youssef':'salma');
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 5 — SONG
+═══════════════════════════════════════ */
+function buildSong(){
+  const tid=TOPICS[topicIdx].id;
+  const song=SONGS[tid]||SONGS.greet;
+  document.querySelector('#p5 .game-title').textContent=song.title;
+  const area=document.getElementById('songArea');area.innerHTML='';
+  const hdr=document.createElement('div');
+  hdr.innerHTML=`<div class="song-header-img">${song.icon||'🎵'}</div>`;
+  area.appendChild(hdr);
+  const linesWrap=document.createElement('div');linesWrap.className='song-lines';
+  song.lines.forEach((ln,i)=>{
+    const div=document.createElement('div');div.className='song-line';div.id='sl'+i;
+    div.innerHTML=`<div class="song-line-en">${ln.en}</div><div class="song-line-ar">${ln.ar}</div>`;
+    div.onclick=()=>singLine(i,ln.en);
+    linesWrap.appendChild(div);
+  });
+  area.appendChild(linesWrap);
+  songLineIdx=-1;
+}
+function singLine(idx,txt){
+  document.querySelectorAll('.song-line').forEach((el,i)=>el.classList.toggle('playing',i===idx));
+  speak(txt,'salma');songLineIdx=idx;
+}
+let songTimer=null;
+function playSong(){
+  const tid=TOPICS[topicIdx].id;const song=SONGS[tid]||SONGS.greet;
+  clearTimeout(songTimer);songLineIdx=-1;
+  function playNext(){
+    songLineIdx++;
+    if(songLineIdx>=song.lines.length){
+      document.querySelectorAll('.song-line').forEach(e=>e.classList.remove('playing'));
+      showToast('🎵 انتهت الأغنية! The song is done!');return;
+    }
+    singLine(songLineIdx,song.lines[songLineIdx].en);
+    const dur=song.lines[songLineIdx].en.split(' ').length*400+800;
+    songTimer=setTimeout(playNext,dur);
+  }
+  playNext();
+}
+
+/* ═══════════════════════════════════════
+   DONE / COMPLETION
+═══════════════════════════════════════ */
+function showDone(){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  document.getElementById('doneScreen').classList.add('show');
+  document.getElementById('doneXpLbl').textContent=`+20 نقطة ⚡ (${totalXP} إجمالي)`;
+  document.getElementById('xpVal').textContent=totalXP;
+  launchConfetti();
+}
+function closeDone(){
+  document.getElementById('doneScreen').classList.remove('show');
+  lineIdx=0;render();
+}
+function goHome(){
+  document.getElementById('doneScreen').classList.remove('show');
+  lineIdx=0;
+  switchScreen(0);
+  showToast('🏠 عدتَ للرئيسية!');
+}
+function goNextTopic(){
+  document.getElementById('doneScreen').classList.remove('show');
+  topicIdx=(topicIdx+1)%TOPICS.length;
+  lineIdx=0;
+  applyTheme(TOPICS[topicIdx].id);
+  buildTabs();
+  switchScreen(0);
+  showToast('▶ موضوع جديد: '+TOPICS[topicIdx].label+' '+TOPICS[topicIdx].icon);
+}
+
+/* ═══════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════ */
+function launchConfetti(){
+  const cols=['#FFB800','#FF3D9A','#00D4AA','#3B7BFF','#7C4DFF','#FF6B6B','#fff'];
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div');p.className='cf';
+    p.style.cssText=`left:${Math.random()*100}vw;top:${-10+Math.random()*8}px;
+      background:${cols[i%cols.length]};--d:${(1.5+Math.random()*1.8).toFixed(2)}s;
+      --dl:${(Math.random()*.9).toFixed(2)}s;
+      width:${6+Math.random()*8}px;height:${8+Math.random()*12}px;
+      border-radius:${Math.random()>.5?'50%':'2px'};`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),3500);
+  }
+}
+
+/* ═══════════════════════════════════════
+   UTILS
+═══════════════════════════════════════ */
+function clickSound(f=700){
+  try{const c=new(window.AudioContext||window.webkitAudioContext)();
+    const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+    o.frequency.setValueAtTime(f,c.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.25,c.currentTime+.06);
+    g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.13);
+    o.start();o.stop(c.currentTime+.13);}catch(e){}
+}
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+/* ═══════════════════════════════════════
+   KEYBOARD + SWIPE
+═══════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next();}
+  if(e.key==='ArrowLeft'){e.preventDefault();prev();}
+  if(e.key==='r'||e.key==='R')speakNow();
+});
+let tx=0;
+document.getElementById('mainCard').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('mainCard').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){if(dx<0)next();else prev();}
+},{passive:true});
+
+/* ═══════════════════════════════════════
+   FIREBASE (REST API — لا حاجة لـ SDK)
+   نظام كود الطالب: كل طالب له كود فردي
+   يُنشئه المعلم من لوحة التحكم admin.html
+═══════════════════════════════════════ */
+const FB_URL = "https://salma-and-youssef-default-rtdb.firebaseio.com";
+const CODE_KEY = 'sy_student_code';
+let studentCode = localStorage.getItem(CODE_KEY) || '';
+let studentName = '';
+
+/* ── حفظ التقدّم (بدون المساس بحقول المعلم name/enabled) ── */
+let fbSaveTimer = null;
+function fbSaveProgress(){
+  if(!studentCode) return;
+  clearTimeout(fbSaveTimer);
+  fbSaveTimer = setTimeout(()=>{
+    const payload = {
+      totalXP: totalXP,
+      topicIdx: topicIdx,
+      lineIdx: lineIdx,
+      isLight: isLight,
+      autoPlay: autoPlay,
+      lastSeen: Date.now()
+    };
+    // PATCH يحدّث الحقول المذكورة فقط، لا يمسح بيانات الطالب الأخرى (الاسم، التفعيل)
+    fetch(`${FB_URL}/students/${studentCode}.json`, {
+      method: 'PATCH',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    }).catch(()=>{});
+  }, 1200);
+}
+
+function fbLoadProgress(){
+  if(!studentCode) return;
+  fetch(`${FB_URL}/students/${studentCode}.json`)
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if(data && typeof data === 'object'){
+        if(typeof data.totalXP === 'number') totalXP = data.totalXP;
+        if(typeof data.topicIdx === 'number' && TOPICS[data.topicIdx]) topicIdx = data.topicIdx;
+        if(typeof data.lineIdx === 'number') lineIdx = data.lineIdx;
+        if(typeof data.isLight === 'boolean'){
+          isLight = data.isLight;
+          document.body.classList.toggle('light', isLight);
+          document.getElementById('themeBtn').textContent = isLight ? '🌞' : '🌙';
+        }
+        if(typeof data.autoPlay === 'boolean') autoPlay = data.autoPlay;
+        buildTabs();
+        applyTheme(TOPICS[topicIdx].id);
+        document.getElementById('xpVal').textContent = totalXP;
+        render();
+        if(totalXP > 0) showToast('☁️ تم استرجاع تقدّمك! XP: ' + totalXP);
+      }
+    })
+    .catch(()=>{});
+}
+
+/* ── تحميل/استبدال محتوى كل الأقسام لكل المواضيع (حوار، أكمل، اختبار، قصة، أغنية)
+   من مسار واحد موحّد: /content/{topicId}/{section}                          ── */
+function fbLoadCustomContent(){
+  return fetch(`${FB_URL}/content.json`)
+    .then(r => r.ok ? r.json() : null)
+    .then(content => {
+      if(!content || typeof content !== 'object') return;
+      Object.keys(content).forEach(topicId => {
+        const C = content[topicId];
+        if(!C || typeof C !== 'object') return;
+
+        let topic = TOPICS.find(t => t.id === topicId);
+        const isBuiltIn = !!topic;
+
+        if(!isBuiltIn){
+          // موضوع جديد بالكامل: يحتاج meta (عنوان+أيقونة) وحوار على الأقل
+          if(!C.meta || !C.meta.label || !Array.isArray(C.lines) || !C.lines.length) return;
+          topic = { id: topicId, icon: C.meta.icon || '📘', label: C.meta.label, custom: true, lines: C.lines };
+          TOPICS.push(topic);
+          THEMES[topicId] = THEMES.family;
+        } else if(Array.isArray(C.lines) && C.lines.length){
+          // موضوع مبني مسبقاً: المعلم استبدل الحوار بمحتوى جديد
+          topic.lines = C.lines;
+        }
+
+        if(Array.isArray(C.fib) && C.fib.length) FIB_DATA[topicId] = C.fib;
+        if(Array.isArray(C.quiz) && C.quiz.length) QUIZ_DATA[topicId] = C.quiz;
+        if(C.story && Array.isArray(C.story.scenes) && C.story.scenes.length) STORIES[topicId] = C.story;
+        if(C.song && Array.isArray(C.song.lines) && C.song.lines.length) SONGS[topicId] = C.song;
+      });
+    })
+    .catch(()=>{});
+}
+
+/* ═══════════════════════════════════════
+   ACCESS GATE — التحقق من كود الطالب
+═══════════════════════════════════════ */
+function startApp(){
+  document.getElementById('accessGate').classList.add('hidden');
+  document.querySelector('.app').classList.add('unlocked');
+  fbLoadCustomContent().then(()=>{
+    buildTabs();
+    applyTheme(TOPICS[0].id);
+    render();
+    setTimeout(()=>showToast(studentName ? `👋 أهلاً ${studentName}!` : '👋 مرحباً! اختر نشاطاً وابدأ!'),1000);
+    fbLoadProgress();
+    checkLiveBroadcast();
+    setInterval(checkLiveBroadcast, 30000); // تحقّق دوري كل 30 ثانية
+  });
+}
+
+/* ═══════════════════════════════════════
+   LIVE BROADCAST — تنبيه البث المباشر
+═══════════════════════════════════════ */
+const LIVE_PLATFORM_META = {
+  meet:     { icon:'🎥', label:'Google Meet'   },
+  facebook: { icon:'📘', label:'Facebook Live' },
+  youtube:  { icon:'▶️', label:'YouTube Live'  },
+  telegram: { icon:'✈️', label:'Telegram'      },
+};
+let currentLiveLink = '';
+
+function checkLiveBroadcast(){
+  fetch(`${FB_URL}/live_broadcast.json`)
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      const banner = document.getElementById('liveBanner');
+      if(data && data.active && data.link){
+        const meta = LIVE_PLATFORM_META[data.platform] || { icon:'🔴', label:data.platform||'' };
+        document.getElementById('liveBannerIcon').textContent = meta.icon;
+        document.getElementById('liveBannerTitle').textContent = data.title || 'بثّ مباشر الآن';
+        currentLiveLink = data.link;
+        banner.classList.add('show');
+      } else {
+        banner.classList.remove('show');
+        currentLiveLink = '';
+      }
+    })
+    .catch(()=>{});
+}
+
+function joinLiveBroadcast(){
+  if(currentLiveLink){
+    window.open(currentLiveLink, '_blank', 'noopener');
+  }
+}
+
+
+function checkGateCode(manualCode){
+  const input = document.getElementById('gateCodeInput');
+  const code = (manualCode || input.value || '').trim().toUpperCase();
+  const errEl = document.getElementById('gateError');
+  const btn = document.getElementById('gateBtn');
+  errEl.textContent = '';
+  if(!code){ errEl.textContent = '⚠️ من فضلك أدخل الكود'; return; }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ جارٍ التحقق...';
+
+  fetch(`${FB_URL}/students/${code}.json`)
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      btn.disabled = false;
+      btn.textContent = 'دخول 🚀';
+      if(!data){
+        errEl.textContent = '❌ الكود غير صحيح. اسأل معلمك من فضلك.';
+        return;
+      }
+      if(data.enabled === false){
+        errEl.textContent = '🚫 تم تعطيل هذا الكود. تواصل مع معلمك.';
+        return;
+      }
+      studentCode = code;
+      studentName = data.name || '';
+      localStorage.setItem(CODE_KEY, code);
+      if(studentName) document.getElementById('brandSub').textContent = 'أهلاً، ' + studentName;
+      startApp();
+    })
+    .catch(()=>{
+      btn.disabled = false;
+      btn.textContent = 'دخول 🚀';
+      errEl.textContent = '⚠️ تعذّر الاتصال. تحقّق من الإنترنت وحاول مجدداً.';
+    });
+}
+
+document.getElementById('gateCodeInput').addEventListener('keydown', e=>{
+  if(e.key === 'Enter') checkGateCode();
+});
+
+/* محاولة الدخول الآلي إذا كان الكود محفوظاً من قبل */
+if(studentCode){
+  document.getElementById('gateCodeInput').value = studentCode;
+  checkGateCode(studentCode);
+}
+</script>
+</body>
+</html>

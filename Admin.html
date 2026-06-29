@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المعلم · سلمى ويوسف</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --salma:#FF3D9A;--youssef:#3B7BFF;--gold:#FFB800;--teal:#00D4AA;--purple:#7C4DFF;
+  --bg:#080B1A;--card:#10142A;--border:rgba(255,255,255,.10);--border2:rgba(255,255,255,.18);
+  --t1:#fff;--t2:rgba(255,255,255,.75);--t3:rgba(255,255,255,.45);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Baloo Bhaijaan 2',sans-serif;background:linear-gradient(160deg,#080B1A,#0D1228);
+  color:var(--t1);min-height:100vh;}
+
+/* ═══ LOGIN GATE ═══ */
+.login-gate{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#080B1A,#0D1228);}
+.login-box{width:100%;max-width:380px;background:rgba(255,255,255,.05);border:1px solid var(--border2);
+  border-radius:24px;padding:34px 26px;text-align:center;backdrop-filter:blur(20px);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.login-logo{font-size:46px;margin-bottom:6px;}
+.login-title{font-size:19px;font-weight:900;color:var(--gold);margin-bottom:4px;}
+.login-sub{font-size:12px;color:var(--t3);margin-bottom:20px;}
+.login-input{width:100%;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.06);
+  border:2px solid var(--border);color:#fff;font-family:inherit;font-size:15px;text-align:center;
+  outline:none;margin-bottom:12px;transition:.2s;}
+.login-input:focus{border-color:var(--gold);}
+.login-btn{width:100%;padding:13px;border-radius:14px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),#FF8C00);color:#1A0800;font-size:14px;font-weight:900;
+  font-family:inherit;box-shadow:0 5px 0 #A06000;transition:.12s;}
+.login-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #A06000;}
+.login-err{margin-top:10px;font-size:12px;color:#FF6B6B;font-weight:700;min-height:16px;}
+.login-hint{margin-top:16px;font-size:10px;color:var(--t3);line-height:1.6;}
+
+/* ═══ SHELL ═══ */
+.shell{display:none;max-width:1100px;margin:0 auto;padding:20px 16px 60px;}
+.shell.show{display:block;}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
+  flex-wrap:wrap;gap:10px;}
+.topbar-brand{display:flex;align-items:center;gap:10px;}
+.topbar-logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--salma),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:20px;}
+.topbar-title{font-size:18px;font-weight:900;color:var(--gold);}
+.topbar-sub{font-size:11px;color:var(--t3);}
+.logout-btn{padding:8px 16px;border-radius:12px;background:rgba(255,107,107,.1);
+  border:1px solid rgba(255,107,107,.25);color:#FF6B6B;font-size:12px;font-weight:800;
+  cursor:pointer;font-family:inherit;}
+
+/* ═══ TABS ═══ */
+.tabs{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;}
+.tab-btn{flex-shrink:0;padding:10px 18px;border-radius:14px;border:1.5px solid var(--border);
+  background:rgba(255,255,255,.04);color:var(--t2);font-family:inherit;font-size:13px;font-weight:800;
+  cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px;}
+.tab-btn.active{background:linear-gradient(135deg,var(--purple),#5C35CC);color:#fff;
+  border-color:rgba(124,77,255,.4);box-shadow:0 4px 14px rgba(124,77,255,.3);}
+.tab-btn:not(.active):hover{border-color:var(--border2);}
+
+.section{display:none;}
+.section.show{display:block;animation:fadeIn .3s;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ CARDS ═══ */
+.panel-card{background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:20px;margin-bottom:16px;}
+.panel-title{font-size:15px;font-weight:900;color:var(--gold);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;}
+
+/* ═══ FORMS ═══ */
+.form-row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.form-group{flex:1;min-width:140px;}
+.form-label{font-size:11px;color:var(--t3);font-weight:700;margin-bottom:5px;display:block;}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 12px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1.5px solid var(--border);color:#fff;
+  font-family:inherit;font-size:13px;outline:none;transition:.2s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--purple);}
+.form-textarea{resize:vertical;min-height:50px;}
+.form-input[dir="ltr"]{direction:ltr;text-align:left;}
+
+.btn-action{padding:10px 20px;border-radius:13px;border:none;cursor:pointer;font-family:inherit;
+  font-size:13px;font-weight:800;transition:.15s;}
+.btn-primary{background:linear-gradient(135deg,var(--teal),#00A882);color:#002D24;
+  box-shadow:0 4px 0 #005540;}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 #005540;}
+.btn-secondary{background:rgba(255,255,255,.07);color:var(--t2);border:1px solid var(--border);}
+.btn-danger{background:rgba(255,107,107,.12);color:#FF6B6B;border:1px solid rgba(255,107,107,.3);}
+.btn-small{padding:6px 12px;font-size:11px;border-radius:10px;}
+
+/* ═══ LINE BUILDER (lessons) ═══ */
+.line-row{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;
+  padding:12px;margin-bottom:8px;position:relative;}
+.line-row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.line-num{font-size:11px;color:var(--t3);font-weight:800;}
+.remove-line{background:none;border:none;color:#FF6B6B;cursor:pointer;font-size:14px;padding:2px 6px;}
+
+/* ═══ TABLE ═══ */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th{text-align:right;padding:9px 10px;color:var(--t3);font-weight:800;font-size:11px;
+  border-bottom:1.5px solid var(--border);white-space:nowrap;}
+td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--t2);white-space:nowrap;}
+tr:hover td{background:rgba(255,255,255,.02);}
+.badge{padding:3px 10px;border-radius:10px;font-size:10.5px;font-weight:800;}
+.badge-on{background:rgba(0,212,170,.12);color:var(--teal);}
+.badge-off{background:rgba(255,107,107,.12);color:#FF6B6B;}
+.code-chip{font-family:'Fredoka',sans-serif;font-weight:700;background:rgba(124,77,255,.12);
+  color:var(--purple);padding:3px 10px;border-radius:8px;direction:ltr;display:inline-block;}
+
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-70px);
+  background:rgba(15,8,40,.96);border:1px solid var(--border2);border-radius:14px;
+  padding:10px 20px;font-size:13px;font-weight:700;color:var(--teal);z-index:9999;
+  transition:transform .35s var(--spring);white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.5);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+.empty-state{text-align:center;padding:30px;color:var(--t3);font-size:13px;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center;}
+.stat-val{font-size:24px;font-weight:900;color:var(--gold);direction:ltr;}
+.stat-lbl{font-size:11px;color:var(--t3);font-weight:700;margin-top:3px;}
+
+.code-display{background:rgba(0,212,170,.08);border:1.5px solid rgba(0,212,170,.25);
+  border-radius:14px;padding:14px;text-align:center;margin-top:10px;display:none;}
+.code-display.show{display:block;}
+.code-display .big-code{font-family:'Fredoka',sans-serif;font-size:24px;font-weight:800;
+  color:var(--teal);direction:ltr;letter-spacing:3px;}
+
+@media(max-width:640px){
+  .tab-btn{font-size:11.5px;padding:8px 12px;}
+  th,td{font-size:11px;padding:7px 6px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN GATE ══ -->
+<div class="login-gate" id="loginGate">
+  <div class="login-box">
+    <div class="login-logo">👨‍🏫</div>
+    <div class="login-title">لوحة تحكم المعلم</div>
+    <div class="login-sub">سلمى ويوسف · منصة تعلّم الإنجليزية</div>
+    <input type="password" id="pwInput" class="login-input" placeholder="كلمة السر">
+    <button class="login-btn" onclick="checkPassword()">دخول 🔐</button>
+    <div class="login-err" id="pwErr"></div>
+    <div class="login-hint">💡 لتغيير كلمة السر: افتح هذا الملف بمحرر نصوص وعدّل قيمة<br><code>TEACHER_PASSWORD</code> في أول كود الجافاسكريبت.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══ SHELL ══ -->
+<div class="shell" id="shell">
+
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">👨‍🏫</div>
+      <div>
+        <div class="topbar-title">لوحة تحكم المعلم</div>
+        <div class="topbar-sub">سلمى ويوسف · إدارة الطلاب والدروس والاختبارات</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="logout()">🚪 خروج</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabBtn0" onclick="showTab(0)">👥 الطلاب</button>
+    <button class="tab-btn" id="tabBtn1" onclick="showTab(1)">🗂️ محتوى المواضيع</button>
+    <button class="tab-btn" id="tabBtn2" onclick="showTab(2)">📊 النتائج</button>
+    <button class="tab-btn" id="tabBtn3" onclick="showTab(3)">📢 إعلانات</button>
+    <button class="tab-btn" id="tabBtn4" onclick="showTab(4)">🔴 البث المباشر</button>
+  </div>
+
+  <!-- ═══ TAB 0: STUDENTS ═══ -->
+  <div class="section show" id="tab0">
+    <div class="panel-card">
+      <div class="panel-title">➕ إضافة طالب جديد</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">اسم الطالب</label>
+          <input type="text" id="newStudentName" class="form-input" placeholder="مثال: أحمد محمد">
+        </div>
+        <div class="form-group" style="max-width:160px;">
+          <label class="form-label">الكود (اختياري)</label>
+          <input type="text" id="newStudentCode" class="form-input" placeholder="تلقائي" dir="ltr" maxlength="10">
+        </div>
+      </div>
+      <button class="btn-action btn-primary" onclick="addStudent()">إنشاء كود الطالب 🎫</button>
+      <div class="code-display" id="newCodeDisplay">
+        <div style="font-size:12px;color:var(--t3);margin-bottom:6px;">كود الطالب الجديد — أعطه لـ <span id="newCodeName"></span>:</div>
+        <div class="big-code" id="newCodeVal"></div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">👥 قائمة الطلاب</div>
+      <div class="table-wrap">
+        <table id="studentsTable">
+          <thead><tr>
+            <th>الاسم</th><th>الكود</th><th>النقاط</th><th>آخر ظهور</th><th>الحالة</th><th>إجراءات</th>
+          </tr></thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="studentsEmpty" style="display:none;">لا يوجد طلاب بعد. أضف أول طالب أعلاه! 👆</div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 1: LESSONS ═══ -->
+  <!-- ═══ TAB 1: UNIFIED CONTENT MANAGER ═══ -->
+  <div class="section" id="tab1">
+    <div class="panel-card">
+      <div class="panel-title">🗂️ إدارة محتوى المواضيع</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">اختر موضوعاً لتعديله، أو أنشئ موضوعاً جديداً</label>
+          <select id="cmTopicSelect" class="form-select" onchange="onCmTopicChange()">
+            <option value="">— اختر —</option>
+            <option value="greet">👋 التحيات (greet)</option>
+            <option value="school">🏫 المدرسة (school)</option>
+            <option value="nature">🌿 الطبيعة (nature)</option>
+            <option value="food">🍎 الطعام (food)</option>
+            <option value="animals">🐾 الحيوانات (animals)</option>
+            <option value="body">🫀 الجسم (body)</option>
+            <option value="family">👨‍👩‍👧‍👦 الأسرة (family)</option>
+            <option value="__new__">➕ موضوع جديد...</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row" id="cmNewTopicRow" style="display:none;">
+        <div class="form-group" style="max-width:90px;">
+          <label class="form-label">أيقونة</label>
+          <input type="text" id="cmNewIcon" class="form-input" placeholder="📘" style="text-align:center;">
+        </div>
+        <div class="form-group">
+          <label class="form-label">عنوان الموضوع (يظهر في التبويب)</label>
+          <input type="text" id="cmNewLabel" class="form-input" placeholder="مثال: في السوق">
+        </div>
+        <div class="form-group" style="max-width:140px;">
+          <label class="form-label">رمز الموضوع (id)</label>
+          <input type="text" id="cmNewId" class="form-input" dir="ltr" placeholder="market">
+        </div>
+      </div>
+      <button class="btn-action btn-secondary" onclick="loadTopicContent()" id="cmLoadBtn" style="display:none;">📥 تحميل المحتوى الحالي لهذا الموضوع</button>
+      <div id="cmStatus" style="font-size:12px;color:var(--teal);margin-top:8px;"></div>
+    </div>
+
+    <div class="panel-card" id="cmEditorCard" style="display:none;">
+      <div class="tabs" style="margin-bottom:14px;">
+        <button class="tab-btn active" id="cmTabBtn0" onclick="showCmTab(0)">💬 الحوار</button>
+        <button class="tab-btn" id="cmTabBtn1" onclick="showCmTab(1)">✏️ أكمل الجملة</button>
+        <button class="tab-btn" id="cmTabBtn2" onclick="showCmTab(2)">❓ الاختبار</button>
+        <button class="tab-btn" id="cmTabBtn3" onclick="showCmTab(3)">📖 القصة</button>
+        <button class="tab-btn" id="cmTabBtn4" onclick="showCmTab(4)">🎵 الأغنية</button>
+      </div>
+
+      <!-- ── سب-تاب: الحوار ── -->
+      <div class="section show" id="cmSec0">
+        <div id="cmLines"></div>
+        <button class="btn-action btn-secondary" onclick="cmAddLine()" style="margin-bottom:10px;">+ إضافة جملة حوار</button><br>
+        <button class="btn-action btn-primary" onclick="cmSaveLines()">💾 حفظ الحوار ونشره</button>
+      </div>
+
+      <!-- ── سب-تاب: أكمل الجملة ── -->
+      <div class="section" id="cmSec1">
+        <div id="cmFib"></div>
+        <button class="btn-action btn-secondary" onclick="cmAddFib()" style="margin-bottom:10px;">+ إضافة سؤال أكمل</button><br>
+        <button class="btn-action btn-primary" onclick="cmSaveFib()">💾 حفظ وأكمل ونشره</button>
+      </div>
+
+      <!-- ── سب-تاب: الاختبار ── -->
+      <div class="section" id="cmSec2">
+        <div id="cmQuiz"></div>
+        <button class="btn-action btn-secondary" onclick="cmAddQuiz()" style="margin-bottom:10px;">+ إضافة سؤال اختبار</button><br>
+        <button class="btn-action btn-primary" onclick="cmSaveQuiz()">💾 حفظ الاختبار ونشره</button>
+      </div>
+
+      <!-- ── سب-تاب: القصة ── -->
+      <div class="section" id="cmSec3">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">عنوان القصة</label>
+            <input type="text" id="cmStoryTitle" class="form-input" placeholder="📖 قصة جديدة">
+          </div>
+          <div class="form-group">
+            <label class="form-label">العنوان الفرعي (إنجليزي)</label>
+            <input type="text" id="cmStorySubtitle" class="form-input" dir="ltr" placeholder="A New Story">
+          </div>
+        </div>
+        <div id="cmStoryScenes"></div>
+        <button class="btn-action btn-secondary" onclick="cmAddStoryScene()" style="margin-bottom:10px;">+ إضافة مشهد</button><br>
+        <button class="btn-action btn-primary" onclick="cmSaveStory()">💾 حفظ القصة ونشرها</button>
+      </div>
+
+      <!-- ── سب-تاب: الأغنية ── -->
+      <div class="section" id="cmSec4">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">عنوان الأغنية</label>
+            <input type="text" id="cmSongTitle" class="form-input" placeholder="🎵 أغنية جديدة">
+          </div>
+          <div class="form-group" style="max-width:90px;">
+            <label class="form-label">أيقونة</label>
+            <input type="text" id="cmSongIcon" class="form-input" placeholder="🎤" style="text-align:center;">
+          </div>
+        </div>
+        <div id="cmSongLines"></div>
+        <button class="btn-action btn-secondary" onclick="cmAddSongLine()" style="margin-bottom:10px;">+ إضافة سطر أغنية</button><br>
+        <button class="btn-action btn-primary" onclick="cmSaveSong()">💾 حفظ الأغنية ونشرها</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 2: RESULTS ═══ -->
+  <div class="section" id="tab2">
+    <div class="stat-grid" id="resultsStats"></div>
+    <div class="panel-card">
+      <div class="panel-title">📊 ترتيب الطلاب حسب النقاط</div>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead><tr><th>#</th><th>الاسم</th><th>الكود</th><th>النقاط</th><th>الموضوع الحالي</th><th>آخر ظهور</th></tr></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="resultsEmpty" style="display:none;">لا توجد بيانات نتائج بعد.</div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 3: ANNOUNCEMENTS ═══ -->
+  <div class="section" id="tab3">
+    <div class="panel-card">
+      <div class="panel-title">📢 إرسال إعلان جديد لكل الطلاب</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">نص الإعلان</label>
+          <textarea id="annText" class="form-textarea" placeholder="مثال: غداً اختبار في موضوع الحيوانات، استعدّوا! 🌟"></textarea>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="max-width:200px;">
+          <label class="form-label">نوع الإعلان</label>
+          <select id="annType" class="form-select">
+            <option value="info">ℹ️ معلومة عادية</option>
+            <option value="success">🎉 تهنئة / تشجيع</option>
+            <option value="warning">⚠️ تنبيه مهم</option>
+          </select>
+        </div>
+        <div class="form-group" style="max-width:200px;">
+          <label class="form-label">يظهر لمدة (أيام)</label>
+          <input type="number" id="annDays" class="form-input" value="3" min="1" max="30" dir="ltr">
+        </div>
+      </div>
+      <button class="btn-action btn-primary" onclick="publishAnnouncement()">📤 نشر الإعلان الآن</button>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">📋 الإعلانات الحالية المنشورة</div>
+      <div id="annListWrap"></div>
+      <div class="empty-state" id="annEmpty" style="display:none;">لا توجد إعلانات منشورة حالياً.</div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 5: LIVE BROADCAST ═══ -->
+  <!-- ═══ TAB 4: LIVE BROADCAST ═══ -->
+  <div class="section" id="tab4">
+    <div class="panel-card" id="liveStatusCard" style="display:none;">
+      <div class="panel-title">🔴 بثّ نشط الآن</div>
+      <div id="liveStatusContent"></div>
+      <button class="btn-action btn-danger" onclick="endBroadcast()" style="margin-top:12px;">⏹ إيقاف البث الحالي</button>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">🎬 نشر بثّ / درس مباشر جديد</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">عنوان البث / الدرس</label>
+          <input type="text" id="liveTitle" class="form-input" placeholder="مثال: شرح موضوع الحيوانات مباشر">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="max-width:220px;">
+          <label class="form-label">منصة البث</label>
+          <select id="livePlatform" class="form-select">
+            <option value="meet">🎥 Google Meet</option>
+            <option value="facebook">📘 Facebook Live</option>
+            <option value="youtube">▶️ YouTube Live</option>
+            <option value="telegram">✈️ Telegram</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">رابط البث</label>
+          <input type="url" id="liveLink" class="form-input" dir="ltr" placeholder="https://meet.google.com/xxx-xxxx-xxx">
+        </div>
+      </div>
+      <button class="btn-action btn-primary" onclick="publishBroadcast()">📤 نشر البث</button>
+    </div>
+  </div>
+
+</div><!-- .shell -->
+
+
+
+<script>
+/* ═══════════════════════════════════════
+   ⚠️ غيّر كلمة السر هنا إلى ما يناسبك
+═══════════════════════════════════════ */
+const TEACHER_PASSWORD = "Mostafa2025";
+
+const FB_URL = "https://salma-and-youssef-default-rtdb.firebaseio.com";
+const SESSION_KEY = 'sy_teacher_session';
+
+/* ═══════════════════════════════════════
+   LOGIN
+═══════════════════════════════════════ */
+function checkPassword(){
+  const val = document.getElementById('pwInput').value;
+  const err = document.getElementById('pwErr');
+  if(val === TEACHER_PASSWORD){
+    sessionStorage.setItem(SESSION_KEY, '1');
+    unlockShell();
+  } else {
+    err.textContent = '❌ كلمة السر غير صحيحة';
+  }
+}
+document.getElementById('pwInput').addEventListener('keydown', e=>{
+  if(e.key === 'Enter') checkPassword();
+});
+function logout(){
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+function unlockShell(){
+  document.getElementById('loginGate').style.display = 'none';
+  document.getElementById('shell').classList.add('show');
+  loadStudents();
+  loadCustomTopicOptions();
+}
+
+/* تحميل المواضيع المخصّصة السابقة لإضافتها في قائمة الاختيار */
+function loadCustomTopicOptions(){
+  fetch(`${FB_URL}/content.json`)
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      if(!data) return;
+      const builtIn = ['greet','school','nature','food','animals','body','family'];
+      const sel = document.getElementById('cmTopicSelect');
+      const newOption = sel.querySelector('option[value="__new__"]');
+      Object.keys(data).forEach(tid=>{
+        if(builtIn.includes(tid)) return;
+        const meta = data[tid] && data[tid].meta;
+        const label = meta ? `${meta.icon||'📘'} ${meta.label} (${tid})` : `📘 ${tid}`;
+        const opt = document.createElement('option');
+        opt.value = tid; opt.textContent = label;
+        sel.insertBefore(opt, newOption);
+      });
+    })
+    .catch(()=>{});
+}
+if(sessionStorage.getItem(SESSION_KEY) === '1') unlockShell();
+
+/* ═══════════════════════════════════════
+   TABS
+═══════════════════════════════════════ */
+function showTab(i){
+  for(let k=0;k<5;k++){
+    document.getElementById('tab'+k).classList.toggle('show', k===i);
+    document.getElementById('tabBtn'+k).classList.toggle('active', k===i);
+  }
+  if(i===2) loadResults();
+  if(i===3) loadAnnouncements();
+  if(i===4) loadBroadcastStatus();
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ═══════════════════════════════════════
+   STUDENTS
+═══════════════════════════════════════ */
+function genCode(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c='';for(let i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+  return c;
+}
+
+function addStudent(){
+  const name = document.getElementById('newStudentName').value.trim();
+  let code = document.getElementById('newStudentCode').value.trim().toUpperCase();
+  if(!name){ showToast('⚠️ اكتب اسم الطالب أولاً'); return; }
+  if(!code) code = genCode();
+
+  fetch(`${FB_URL}/students/${code}.json`)
+    .then(r=>{
+      if(!r.ok){
+        throw new Error('PERMISSION_DENIED');
+      }
+      return r.json();
+    })
+    .then(existing=>{
+      // existing لها شكل {name, enabled, totalXP, ...} لو فيها طالب حقيقي
+      // أي قيمة أخرى (null أو {}) تعني الكود غير مستخدم
+      const isRealStudent = existing && typeof existing === 'object' && ('name' in existing);
+      if(isRealStudent){ showToast('❌ هذا الكود مستخدم من قبل، جرّب كوداً آخر'); return; }
+      const payload = { name, enabled:true, totalXP:0, topicIdx:0, lineIdx:0, createdAt:Date.now() };
+      return fetch(`${FB_URL}/students/${code}.json`,{
+        method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+      }).then(r=>{
+        if(!r.ok) throw new Error('PERMISSION_DENIED');
+        document.getElementById('newCodeDisplay').classList.add('show');
+        document.getElementById('newCodeName').textContent = name;
+        document.getElementById('newCodeVal').textContent = code;
+        document.getElementById('newStudentName').value='';
+        document.getElementById('newStudentCode').value='';
+        showToast('✅ تم إنشاء كود الطالب بنجاح!');
+        loadStudents();
+      });
+    })
+    .catch(err=>{
+      if(err && err.message === 'PERMISSION_DENIED'){
+        showToast('🚫 صلاحيات Firebase غير مفعّلة! راجع قواعد Rules وانشرها (Publish)');
+      } else {
+        showToast('⚠️ تعذّر الاتصال بقاعدة البيانات');
+      }
+    });
+}
+
+function loadStudents(){
+  fetch(`${FB_URL}/students.json`)
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      const body=document.getElementById('studentsBody');
+      body.innerHTML='';
+      if(!data){ document.getElementById('studentsEmpty').style.display='block'; return; }
+      document.getElementById('studentsEmpty').style.display='none';
+      const entries = Object.entries(data).sort((a,b)=>(b[1].totalXP||0)-(a[1].totalXP||0));
+      entries.forEach(([code,s])=>{
+        const tr=document.createElement('tr');
+        const lastSeen = s.lastSeen ? new Date(s.lastSeen).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}) : '—';
+        tr.innerHTML=`
+          <td>${escapeHtml(s.name||'بدون اسم')}</td>
+          <td><span class="code-chip">${code}</span></td>
+          <td style="direction:ltr">${s.totalXP||0} ⚡</td>
+          <td>${lastSeen}</td>
+          <td><span class="badge ${s.enabled===false?'badge-off':'badge-on'}">${s.enabled===false?'معطّل':'مفعّل'}</span></td>
+          <td>
+            <button class="btn-action btn-small btn-secondary" onclick="toggleStudent('${code}',${s.enabled===false})">${s.enabled===false?'تفعيل':'تعطيل'}</button>
+            <button class="btn-action btn-small btn-danger" onclick="deleteStudent('${code}','${escapeHtml(s.name||'')}')">حذف</button>
+          </td>`;
+        body.appendChild(tr);
+      });
+    })
+    .catch(()=>showToast('⚠️ تعذّر تحميل قائمة الطلاب'));
+}
+
+function toggleStudent(code, enable){
+  fetch(`${FB_URL}/students/${code}/enabled.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(enable)
+  }).then(()=>{ showToast(enable?'✅ تم تفعيل الطالب':'🚫 تم تعطيل الطالب'); loadStudents(); });
+}
+
+function deleteStudent(code, name){
+  if(!confirm(`هل أنتَ متأكد من حذف الطالب "${name}" (${code})؟ لا يمكن التراجع.`)) return;
+  fetch(`${FB_URL}/students/${code}.json`,{method:'DELETE'})
+    .then(()=>{ showToast('🗑️ تم حذف الطالب'); loadStudents(); });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ═══════════════════════════════════════
+   UNIFIED CONTENT MANAGER
+   كل قسم يُحفظ تحت: /content/{topicId}/{section}
+═══════════════════════════════════════ */
+let cmTopicId = '';
+let cmIsNewTopic = false;
+
+function onCmTopicChange(){
+  const sel = document.getElementById('cmTopicSelect').value;
+  const newRow = document.getElementById('cmNewTopicRow');
+  const loadBtn = document.getElementById('cmLoadBtn');
+  const editorCard = document.getElementById('cmEditorCard');
+  document.getElementById('cmStatus').textContent = '';
+
+  if(!sel){
+    newRow.style.display='none'; loadBtn.style.display='none'; editorCard.style.display='none';
+    return;
+  }
+  if(sel === '__new__'){
+    cmIsNewTopic = true;
+    newRow.style.display='flex';
+    loadBtn.style.display='none';
+    editorCard.style.display='block';
+    resetAllCmForms();
+  } else {
+    cmIsNewTopic = false;
+    cmTopicId = sel;
+    newRow.style.display='none';
+    loadBtn.style.display='inline-block';
+    editorCard.style.display='block';
+    resetAllCmForms();
+  }
+}
+
+function resetAllCmForms(){
+  document.getElementById('cmLines').innerHTML=''; cmLineCount=0; cmAddLine(); cmAddLine();
+  document.getElementById('cmFib').innerHTML=''; cmFibCount=0; cmAddFib();
+  document.getElementById('cmQuiz').innerHTML=''; cmQuizCount=0; cmAddQuiz();
+  document.getElementById('cmStoryScenes').innerHTML=''; cmStoryCount=0; cmAddStoryScene();
+  document.getElementById('cmStoryTitle').value=''; document.getElementById('cmStorySubtitle').value='';
+  document.getElementById('cmSongLines').innerHTML=''; cmSongCount=0; cmAddSongLine();
+  document.getElementById('cmSongTitle').value=''; document.getElementById('cmSongIcon').value='';
+  showCmTab(0);
+}
+
+function showCmTab(i){
+  for(let k=0;k<5;k++){
+    document.getElementById('cmSec'+k).classList.toggle('show', k===i);
+    document.getElementById('cmTabBtn'+k).classList.toggle('active', k===i);
+  }
+}
+
+function resolveCmTopicId(){
+  if(cmIsNewTopic){
+    let id = document.getElementById('cmNewId').value.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'');
+    const label = document.getElementById('cmNewLabel').value.trim();
+    if(!id || !label){ showToast('⚠️ أدخل id وعنوان الموضوع الجديد أولاً'); return null; }
+    cmTopicId = id;
+    const icon = document.getElementById('cmNewIcon').value.trim() || '📘';
+    // حفظ بيانات الموضوع الجديد (meta) — مرة واحدة كفاية لكنها غير ضارة لو تكررت
+    fetch(`${FB_URL}/content/${id}/meta.json`,{
+      method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({label, icon})
+    }).catch(()=>{});
+    return id;
+  }
+  if(!cmTopicId){ showToast('⚠️ اختر موضوعاً أولاً'); return null; }
+  return cmTopicId;
+}
+
+function loadTopicContent(){
+  if(!cmTopicId){ showToast('⚠️ اختر موضوعاً أولاً'); return; }
+  document.getElementById('cmStatus').textContent = '⏳ جارٍ التحميل...';
+  fetch(`${FB_URL}/content/${cmTopicId}.json`)
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      document.getElementById('cmStatus').textContent = data ? '✅ تم تحميل المحتوى المحفوظ لهذا الموضوع' : 'ℹ️ لا يوجد محتوى محفوظ مسبقاً، يمكنك إضافة محتوى جديد';
+      if(!data) return;
+      // الحوار
+      if(Array.isArray(data.lines) && data.lines.length){
+        document.getElementById('cmLines').innerHTML=''; cmLineCount=0;
+        data.lines.forEach(ln=>cmAddLine(ln));
+      }
+      // أكمل الجملة
+      if(Array.isArray(data.fib) && data.fib.length){
+        document.getElementById('cmFib').innerHTML=''; cmFibCount=0;
+        data.fib.forEach(f=>cmAddFib(f));
+      }
+      // الاختبار
+      if(Array.isArray(data.quiz) && data.quiz.length){
+        document.getElementById('cmQuiz').innerHTML=''; cmQuizCount=0;
+        data.quiz.forEach(q=>cmAddQuiz(q));
+      }
+      // القصة
+      if(data.story){
+        document.getElementById('cmStoryTitle').value = data.story.title || '';
+        document.getElementById('cmStorySubtitle').value = data.story.subtitle || '';
+        if(Array.isArray(data.story.scenes) && data.story.scenes.length){
+          document.getElementById('cmStoryScenes').innerHTML=''; cmStoryCount=0;
+          data.story.scenes.forEach(sc=>cmAddStoryScene(sc));
+        }
+      }
+      // الأغنية
+      if(data.song){
+        document.getElementById('cmSongTitle').value = data.song.title || '';
+        document.getElementById('cmSongIcon').value = data.song.icon || '';
+        if(Array.isArray(data.song.lines) && data.song.lines.length){
+          document.getElementById('cmSongLines').innerHTML=''; cmSongCount=0;
+          data.song.lines.forEach(l=>cmAddSongLine(l));
+        }
+      }
+    })
+    .catch(()=>{ document.getElementById('cmStatus').textContent = '⚠️ تعذّر تحميل المحتوى'; });
+}
+
+/* ── 1) الحوار (lines) ── */
+let cmLineCount = 0;
+function cmAddLine(preset){
+  cmLineCount++;
+  const wrap=document.getElementById('cmLines');
+  const div=document.createElement('div');
+  div.className='line-row'; div.id='cmline_'+cmLineCount;
+  div.innerHTML=`
+    <div class="line-row-head">
+      <span class="line-num">جملة ${cmLineCount}</span>
+      <button class="remove-line" onclick="document.getElementById('cmline_${cmLineCount}').remove()">✕ حذف</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="max-width:120px;">
+        <label class="form-label">المتحدّث</label>
+        <select class="form-select speaker-sel">
+          <option value="salma">💖 سلمى</option>
+          <option value="youssef">💙 يوسف</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">الجملة بالإنجليزية</label>
+      <input type="text" class="form-input en-input" dir="ltr" placeholder="Hello, how are you?">
+    </div></div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">الترجمة بالعربية</label>
+      <input type="text" class="form-input ar-input" placeholder="مرحباً، كيف حالك؟">
+    </div></div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">تلميح / شرح (اختياري)</label>
+      <input type="text" class="form-input tip-input" placeholder="💡 Hello = مرحباً">
+    </div></div>`;
+  wrap.appendChild(div);
+  if(preset){
+    div.querySelector('.speaker-sel').value = preset.s || 'salma';
+    div.querySelector('.en-input').value = preset.en || '';
+    div.querySelector('.ar-input').value = preset.ar || '';
+    div.querySelector('.tip-input').value = preset.tip || '';
+  }
+}
+function cmSaveLines(){
+  const id = resolveCmTopicId(); if(!id) return;
+  const rows = document.querySelectorAll('#cmLines .line-row');
+  const lines=[];
+  rows.forEach(row=>{
+    const s=row.querySelector('.speaker-sel').value;
+    const en=row.querySelector('.en-input').value.trim();
+    const ar=row.querySelector('.ar-input').value.trim();
+    const tip=row.querySelector('.tip-input').value.trim();
+    if(en && ar) lines.push({s,en,ar,tip:tip||('💡 '+en)});
+  });
+  if(lines.length<2){ showToast('⚠️ أضف على الأقل جملتين كاملتين'); return; }
+  fetch(`${FB_URL}/content/${id}/lines.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(lines)
+  }).then(r=>{ if(!r.ok) throw new Error('PERM'); showToast('✅ تم حفظ الحوار ونشره للطلاب!'); })
+    .catch(()=>showToast('🚫 تعذّر الحفظ — تحقّق من صلاحيات Firebase لمسار content'));
+}
+
+/* ── 2) أكمل الجملة (fib) ── */
+let cmFibCount = 0;
+function cmAddFib(preset){
+  cmFibCount++;
+  const wrap=document.getElementById('cmFib');
+  const div=document.createElement('div');
+  div.className='line-row'; div.id='cmfib_'+cmFibCount;
+  div.innerHTML=`
+    <div class="line-row-head">
+      <span class="line-num">سؤال ${cmFibCount}</span>
+      <button class="remove-line" onclick="document.getElementById('cmfib_${cmFibCount}').remove()">✕ حذف</button>
+    </div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">الجملة (استخدم ___ في مكان الفراغ)</label>
+      <input type="text" class="form-input fib-en-input" dir="ltr" placeholder="Good ___ , Salma!">
+    </div></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">الكلمة الصحيحة (للفراغ)</label>
+        <input type="text" class="form-input fib-blank-input" dir="ltr" placeholder="morning">
+      </div>
+      <div class="form-group">
+        <label class="form-label">خيارات خاطئة (افصل بفاصلة ,)</label>
+        <input type="text" class="form-input fib-choices-input" dir="ltr" placeholder="night, sleep, hello">
+      </div>
+    </div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">الترجمة بالعربية</label>
+      <input type="text" class="form-input fib-ar-input" placeholder="صباح الخير يا سلمى!">
+    </div></div>`;
+  wrap.appendChild(div);
+  if(preset){
+    div.querySelector('.fib-en-input').value = preset.en || '';
+    div.querySelector('.fib-blank-input').value = preset.blank || '';
+    div.querySelector('.fib-ar-input').value = preset.ar || '';
+    const wrongs = (preset.choices||[]).filter(c=>c!==preset.blank);
+    div.querySelector('.fib-choices-input').value = wrongs.join(', ');
+  }
+}
+function cmSaveFib(){
+  const id = resolveCmTopicId(); if(!id) return;
+  const rows = document.querySelectorAll('#cmFib .line-row');
+  const fib=[];
+  rows.forEach(row=>{
+    const en=row.querySelector('.fib-en-input').value.trim();
+    const blank=row.querySelector('.fib-blank-input').value.trim();
+    const ar=row.querySelector('.fib-ar-input').value.trim();
+    const wrongRaw=row.querySelector('.fib-choices-input').value.trim();
+    if(en && blank && ar && wrongRaw && en.includes('___')){
+      const wrong = wrongRaw.split(',').map(s=>s.trim()).filter(Boolean);
+      fib.push({en, blank, ar, choices:[blank,...wrong]});
+    }
+  });
+  if(!fib.length){ showToast('⚠️ تأكّد أن كل سؤال يحتوي ___ في الجملة وكل الحقول مكتملة'); return; }
+  fetch(`${FB_URL}/content/${id}/fib.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(fib)
+  }).then(r=>{ if(!r.ok) throw new Error('PERM'); showToast('✅ تم حفظ أسئلة أكمل الجملة!'); })
+    .catch(()=>showToast('🚫 تعذّر الحفظ — تحقّق من صلاحيات Firebase'));
+}
+
+/* ── 3) الاختبار (quiz) ── */
+let cmQuizCount = 0;
+function cmAddQuiz(preset){
+  cmQuizCount++;
+  const wrap=document.getElementById('cmQuiz');
+  const div=document.createElement('div');
+  div.className='line-row'; div.id='cmquiz_'+cmQuizCount;
+  div.innerHTML=`
+    <div class="line-row-head">
+      <span class="line-num">سؤال ${cmQuizCount}</span>
+      <button class="remove-line" onclick="document.getElementById('cmquiz_${cmQuizCount}').remove()">✕ حذف</button>
+    </div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">نص السؤال (إنجليزي)</label>
+      <input type="text" class="form-input q-input" dir="ltr" placeholder="What does 'hello' mean?">
+    </div></div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">توضيح السؤال (عربي، اختياري)</label>
+      <input type="text" class="form-input qa-input" placeholder="ماذا تعني؟">
+    </div></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">الإجابة الصحيحة</label>
+        <input type="text" class="form-input ans-input" dir="ltr" placeholder="مرحباً">
+      </div>
+      <div class="form-group">
+        <label class="form-label">إجابات خاطئة (افصل بفاصلة ,)</label>
+        <input type="text" class="form-input choices-input" dir="ltr" placeholder="وداعاً, شكراً, نعم">
+      </div>
+    </div>`;
+  wrap.appendChild(div);
+  if(preset){
+    div.querySelector('.q-input').value = preset.q || '';
+    div.querySelector('.qa-input').value = preset.qa || '';
+    div.querySelector('.ans-input').value = preset.ans || '';
+    const wrongs = (preset.choices||[]).filter(c=>c!==preset.ans);
+    div.querySelector('.choices-input').value = wrongs.join(', ');
+  }
+}
+function cmSaveQuiz(){
+  const id = resolveCmTopicId(); if(!id) return;
+  const rows = document.querySelectorAll('#cmQuiz .line-row');
+  const questions=[];
+  rows.forEach(row=>{
+    const q=row.querySelector('.q-input').value.trim();
+    const qa=row.querySelector('.qa-input').value.trim();
+    const ans=row.querySelector('.ans-input').value.trim();
+    const wrongRaw=row.querySelector('.choices-input').value.trim();
+    if(q && ans && wrongRaw){
+      const wrong = wrongRaw.split(',').map(s=>s.trim()).filter(Boolean);
+      questions.push({q, qa: qa||'اختر الإجابة الصحيحة', ans, choices:[ans,...wrong]});
+    }
+  });
+  if(!questions.length){ showToast('⚠️ أضف على الأقل سؤالاً كاملاً'); return; }
+  fetch(`${FB_URL}/content/${id}/quiz.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(questions)
+  }).then(r=>{ if(!r.ok) throw new Error('PERM'); showToast('✅ تم حفظ الاختبار ونشره!'); })
+    .catch(()=>showToast('🚫 تعذّر الحفظ — تحقّق من صلاحيات Firebase'));
+}
+
+/* ── 4) القصة (story) ── */
+let cmStoryCount = 0;
+function cmAddStoryScene(preset){
+  cmStoryCount++;
+  const wrap=document.getElementById('cmStoryScenes');
+  const div=document.createElement('div');
+  div.className='line-row'; div.id='cmstory_'+cmStoryCount;
+  div.innerHTML=`
+    <div class="line-row-head">
+      <span class="line-num">مشهد ${cmStoryCount}</span>
+      <button class="remove-line" onclick="document.getElementById('cmstory_${cmStoryCount}').remove()">✕ حذف</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="max-width:140px;">
+        <label class="form-label">المتحدّث</label>
+        <select class="form-select scene-type-sel">
+          <option value="narrator">📖 الراوي</option>
+          <option value="salma">💖 سلمى</option>
+          <option value="youssef">💙 يوسف</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">النص بالإنجليزية</label>
+      <input type="text" class="form-input scene-en-input" dir="ltr" placeholder="One sunny morning...">
+    </div></div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">الترجمة بالعربية</label>
+      <input type="text" class="form-input scene-ar-input" placeholder="في صباح مشمس...">
+    </div></div>`;
+  wrap.appendChild(div);
+  if(preset){
+    div.querySelector('.scene-type-sel').value = preset.type || 'narrator';
+    div.querySelector('.scene-en-input').value = preset.en || '';
+    div.querySelector('.scene-ar-input').value = preset.ar || '';
+  }
+}
+function cmSaveStory(){
+  const id = resolveCmTopicId(); if(!id) return;
+  const title = document.getElementById('cmStoryTitle').value.trim() || '📖 قصة';
+  const subtitle = document.getElementById('cmStorySubtitle').value.trim();
+  const rows = document.querySelectorAll('#cmStoryScenes .line-row');
+  const scenes=[];
+  rows.forEach(row=>{
+    const type=row.querySelector('.scene-type-sel').value;
+    const en=row.querySelector('.scene-en-input').value.trim();
+    const ar=row.querySelector('.scene-ar-input').value.trim();
+    if(en && ar) scenes.push({type,en,ar});
+  });
+  if(scenes.length<2){ showToast('⚠️ أضف على الأقل مشهدين كاملين'); return; }
+  fetch(`${FB_URL}/content/${id}/story.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({title,subtitle,scenes})
+  }).then(r=>{ if(!r.ok) throw new Error('PERM'); showToast('✅ تم حفظ القصة ونشرها!'); })
+    .catch(()=>showToast('🚫 تعذّر الحفظ — تحقّق من صلاحيات Firebase'));
+}
+
+/* ── 5) الأغنية (song) ── */
+let cmSongCount = 0;
+function cmAddSongLine(preset){
+  cmSongCount++;
+  const wrap=document.getElementById('cmSongLines');
+  const div=document.createElement('div');
+  div.className='line-row'; div.id='cmsong_'+cmSongCount;
+  div.innerHTML=`
+    <div class="line-row-head">
+      <span class="line-num">سطر ${cmSongCount}</span>
+      <button class="remove-line" onclick="document.getElementById('cmsong_${cmSongCount}').remove()">✕ حذف</button>
+    </div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">السطر بالإنجليزية</label>
+      <input type="text" class="form-input song-en-input" dir="ltr" placeholder="Hello, hello! How are you?">
+    </div></div>
+    <div class="form-row"><div class="form-group">
+      <label class="form-label">الترجمة بالعربية</label>
+      <input type="text" class="form-input song-ar-input" placeholder="مرحبا، مرحبا! كيف حالك؟">
+    </div></div>`;
+  wrap.appendChild(div);
+  if(preset){
+    div.querySelector('.song-en-input').value = preset.en || '';
+    div.querySelector('.song-ar-input').value = preset.ar || '';
+  }
+}
+function cmSaveSong(){
+  const id = resolveCmTopicId(); if(!id) return;
+  const title = document.getElementById('cmSongTitle').value.trim() || '🎵 أغنية';
+  const icon = document.getElementById('cmSongIcon').value.trim() || '🎤';
+  const rows = document.querySelectorAll('#cmSongLines .line-row');
+  const lines=[];
+  rows.forEach(row=>{
+    const en=row.querySelector('.song-en-input').value.trim();
+    const ar=row.querySelector('.song-ar-input').value.trim();
+    if(en && ar) lines.push({en,ar});
+  });
+  if(lines.length<2){ showToast('⚠️ أضف على الأقل سطرين كاملين'); return; }
+  fetch(`${FB_URL}/content/${id}/song.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({title,icon,lines})
+  }).then(r=>{ if(!r.ok) throw new Error('PERM'); showToast('✅ تم حفظ الأغنية ونشرها!'); })
+    .catch(()=>showToast('🚫 تعذّر الحفظ — تحقّق من صلاحيات Firebase'));
+}
+
+
+/* ═══════════════════════════════════════
+   RESULTS
+═══════════════════════════════════════ */
+function loadResults(){
+  fetch(`${FB_URL}/students.json`)
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      const body=document.getElementById('resultsBody');
+      const statsWrap=document.getElementById('resultsStats');
+      body.innerHTML=''; statsWrap.innerHTML='';
+      if(!data){ document.getElementById('resultsEmpty').style.display='block'; return; }
+      document.getElementById('resultsEmpty').style.display='none';
+
+      const entries = Object.entries(data);
+      const totalStudents = entries.length;
+      const activeStudents = entries.filter(([,s])=>s.enabled!==false).length;
+      const totalXP = entries.reduce((sum,[,s])=>sum+(s.totalXP||0),0);
+      const avgXP = totalStudents ? Math.round(totalXP/totalStudents) : 0;
+      const topStudent = entries.sort((a,b)=>(b[1].totalXP||0)-(a[1].totalXP||0))[0];
+
+      statsWrap.innerHTML = `
+        <div class="stat-box"><div class="stat-val">${totalStudents}</div><div class="stat-lbl">إجمالي الطلاب</div></div>
+        <div class="stat-box"><div class="stat-val">${activeStudents}</div><div class="stat-lbl">طلاب مفعّلون</div></div>
+        <div class="stat-box"><div class="stat-val">${avgXP}</div><div class="stat-lbl">متوسط النقاط</div></div>
+        <div class="stat-box"><div class="stat-val" style="font-size:15px;">${topStudent?escapeHtml(topStudent[1].name||'—'):'—'}</div><div class="stat-lbl">🏆 الأعلى نقاطاً</div></div>
+      `;
+
+      entries.sort((a,b)=>(b[1].totalXP||0)-(a[1].totalXP||0)).forEach(([code,s],i)=>{
+        const lastSeen = s.lastSeen ? new Date(s.lastSeen).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}) : '—';
+        const topicLbl = typeof s.topicIdx === 'number' ? ('موضوع #' + (s.topicIdx+1)) : '—';
+        const tr=document.createElement('tr');
+        tr.innerHTML=`
+          <td>${i+1}${i===0?' 🏆':''}</td>
+          <td>${escapeHtml(s.name||'—')}</td>
+          <td><span class="code-chip">${code}</span></td>
+          <td style="direction:ltr">${s.totalXP||0} ⚡</td>
+          <td>${topicLbl}</td>
+          <td>${lastSeen}</td>`;
+        body.appendChild(tr);
+      });
+    })
+    .catch(()=>showToast('⚠️ تعذّر تحميل النتائج'));
+}
+
+/* ═══════════════════════════════════════
+   ANNOUNCEMENTS — إعلانات للطلاب
+═══════════════════════════════════════ */
+function publishAnnouncement(){
+  const text = document.getElementById('annText').value.trim();
+  const type = document.getElementById('annType').value;
+  const days = parseInt(document.getElementById('annDays').value) || 3;
+  if(!text){ showToast('⚠️ اكتب نص الإعلان أولاً'); return; }
+
+  const annId = 'A' + Date.now().toString(36);
+  const expiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
+  const payload = { text, type, createdAt: Date.now(), expiresAt };
+
+  fetch(`${FB_URL}/announcements/${annId}.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+  }).then(r=>{
+    if(!r.ok) throw new Error('PERMISSION_DENIED');
+    showToast('✅ تم نشر الإعلان! سيظهر لكل الطلاب فوراً');
+    document.getElementById('annText').value='';
+    loadAnnouncements();
+  }).catch(err=>{
+    if(err && err.message === 'PERMISSION_DENIED'){
+      showToast('🚫 صلاحيات Firebase غير مفعّلة لمسار announcements! راجع Rules');
+    } else {
+      showToast('⚠️ تعذّر نشر الإعلان');
+    }
+  });
+}
+
+function loadAnnouncements(){
+  fetch(`${FB_URL}/announcements.json`)
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      const wrap=document.getElementById('annListWrap');
+      wrap.innerHTML='';
+      if(!data){ document.getElementById('annEmpty').style.display='block'; return; }
+      document.getElementById('annEmpty').style.display='none';
+      const icons={info:'ℹ️',success:'🎉',warning:'⚠️'};
+      const now = Date.now();
+      const entries = Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+      entries.forEach(([id,a])=>{
+        const expired = a.expiresAt && a.expiresAt < now;
+        const div=document.createElement('div');
+        div.className='line-row';
+        const dateStr = a.createdAt ? new Date(a.createdAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}) : '—';
+        div.innerHTML=`
+          <div class="line-row-head">
+            <span style="font-weight:800;">${icons[a.type]||'ℹ️'} ${escapeHtml(a.text||'')} ${expired?'<span class="badge badge-off">منتهي</span>':'<span class="badge badge-on">نشط</span>'}</span>
+            <button class="btn-action btn-small btn-danger" onclick="deleteAnnouncement('${id}')">حذف</button>
+          </div>
+          <div style="font-size:10.5px;color:var(--t3);">نُشر: ${dateStr}</div>`;
+        wrap.appendChild(div);
+      });
+    })
+    .catch(()=>{});
+}
+
+function deleteAnnouncement(id){
+  if(!confirm('حذف هذا الإعلان نهائياً؟')) return;
+  fetch(`${FB_URL}/announcements/${id}.json`,{method:'DELETE'})
+    .then(()=>{ showToast('🗑️ تم حذف الإعلان'); loadAnnouncements(); });
+}
+
+/* ═══════════════════════════════════════
+   LIVE BROADCAST — البث المباشر
+═══════════════════════════════════════ */
+const LIVE_PLATFORMS = {
+  meet:     { icon:'🎥', label:'Google Meet'   },
+  facebook: { icon:'📘', label:'Facebook Live' },
+  youtube:  { icon:'▶️', label:'YouTube Live'  },
+  telegram: { icon:'✈️', label:'Telegram'      },
+};
+
+function publishBroadcast(){
+  const title = document.getElementById('liveTitle').value.trim();
+  const platform = document.getElementById('livePlatform').value;
+  const link = document.getElementById('liveLink').value.trim();
+
+  if(!title){ showToast('⚠️ اكتب عنوان البث أولاً'); return; }
+  if(!link || !/^https?:\/\//i.test(link)){ showToast('⚠️ أدخل رابطاً صحيحاً يبدأ بـ http:// أو https://'); return; }
+
+  const payload = { title, platform, link, active:true, createdAt: Date.now() };
+  fetch(`${FB_URL}/live_broadcast.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+  }).then(r=>{
+    if(!r.ok) throw new Error('PERMISSION_DENIED');
+    showToast('🔴 تم نشر البث! سيظهر تنبيه لكل الطلاب فوراً');
+    document.getElementById('liveTitle').value='';
+    document.getElementById('liveLink').value='';
+    loadBroadcastStatus();
+  }).catch(err=>{
+    if(err && err.message === 'PERMISSION_DENIED'){
+      showToast('🚫 صلاحيات Firebase غير مفعّلة لمسار live_broadcast! راجع Rules');
+    } else {
+      showToast('⚠️ تعذّر نشر البث');
+    }
+  });
+}
+
+function loadBroadcastStatus(){
+  fetch(`${FB_URL}/live_broadcast.json`)
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      const card = document.getElementById('liveStatusCard');
+      const content = document.getElementById('liveStatusContent');
+      if(data && data.active){
+        const p = LIVE_PLATFORMS[data.platform] || {icon:'🔴',label:data.platform};
+        const dateStr = data.createdAt ? new Date(data.createdAt).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'}) : '—';
+        content.innerHTML = `
+          <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${p.icon} ${escapeHtml(data.title||'')}</div>
+          <div style="font-size:12px;color:var(--t3);margin-bottom:4px;">المنصة: ${p.label}</div>
+          <div style="font-size:11px;color:var(--t3);direction:ltr;text-align:right;word-break:break-all;">${escapeHtml(data.link||'')}</div>
+          <div style="font-size:10.5px;color:var(--t3);margin-top:6px;">نُشر: ${dateStr}</div>`;
+        card.style.display='block';
+      } else {
+        card.style.display='none';
+      }
+    })
+    .catch(()=>{});
+}
+
+function endBroadcast(){
+  if(!confirm('هل تريد إيقاف البث الحالي؟ سيتوقف التنبيه عن الظهور للطلاب.')) return;
+  fetch(`${FB_URL}/live_broadcast/active.json`,{
+    method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(false)
+  }).then(()=>{ showToast('⏹ تم إيقاف البث'); loadBroadcastStatus(); })
+    .catch(()=>showToast('⚠️ تعذّر إيقاف البث'));
+}
+</script>
+</body>
+</html>
